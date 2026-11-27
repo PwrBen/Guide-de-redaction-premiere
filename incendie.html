@@ -1,0 +1,3851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide Première BPMS — Dossier PFMP (2 ans) &amp; 2 Fiches Sécurité Incendie</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES & DESIGN TOKENS (Charte institutionnelle Sécurité Incendie)
+       ========================================================================== */
+    :root {
+      --primary: #7A1C24;
+      --primary-dark: #5C131A;
+      --accent: #A1333B;
+      --accent-soft: #FDF2F3;
+      --accent-border: #EBC5C8;
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #1E293B;
+      --text-muted: #526071;
+      --green: #1B6B4A;
+      --green-bg: #ECF8F2;
+      --green-border: #B5DFCA;
+      --amber: #9A6300;
+      --amber-bg: #FEF8E7;
+      --amber-border: #F2D399;
+      --red: #9E2A2B;
+      --red-bg: #FDF2F2;
+      --red-border: #F2C4C4;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(122, 28, 36, 0.08);
+      --topbar-h: 58px;
+      --sidebar-w: 286px;
+      --font: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --transition: 0.2s ease;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15.5px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, p, ul, ol {
+      margin-top: 0;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. BARRE SUPÉRIEURE FIXE
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-h);
+      background: var(--primary);
+      color: #FFFFFF;
+      z-index: 200;
+      box-shadow: 0 2px 10px rgba(92, 19, 26, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-toggle-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .brand-link {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      transition: background var(--transition);
+    }
+
+    .brand-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-title-wrap {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      padding: 1px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .progress-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FCE8EA;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 96px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #4ADE80;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ==========================================================================
+       4. LAYOUT SHELL : MENU LATÉRAL REPLIABLE + ZONE CENTRÉE
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      padding-top: var(--topbar-h);
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: var(--topbar-h);
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 140;
+    }
+
+    .sidebar-overlay.visible {
+      display: block;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 150;
+      transform: translateX(0);
+      transition: transform 0.24s ease;
+    }
+
+    body.sidebar-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 16px;
+    }
+
+    .sidebar-home-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+      transition: all var(--transition);
+      text-align: left;
+    }
+
+    .sidebar-home-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
+    .sidebar-home-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .nav-group {
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .nav-group.current-group {
+      border-color: var(--accent-border);
+    }
+
+    .nav-group-head {
+      width: 100%;
+      background: #F8FAFC;
+      border: none;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--primary);
+      transition: background var(--transition);
+    }
+
+    .nav-group-head:hover {
+      background: var(--accent-soft);
+    }
+
+    .nav-group-pct {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-group-pct.done {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .nav-sublist {
+      list-style: none;
+      margin: 0;
+      padding: 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-sub-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-sub-btn:hover {
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
+    .nav-sub-btn.active {
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .nav-status-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-muted);
+      background: #FFFFFF;
+    }
+
+    .nav-sub-btn.done .nav-status-icon {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .nav-sub-btn.active:not(.done) .nav-status-icon {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sidebar-footer-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .reset-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    /* Zone principale centrée */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: margin-left 0.24s ease;
+    }
+
+    body.sidebar-collapsed .main-wrap {
+      margin-left: 0;
+    }
+
+    .app-main {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+    }
+
+    .view-container {
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. CARTES, EN-TÊTES, CALLOUTS & LISTES MÉTHODE
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .volume-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    .goal-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+    }
+
+    .goal-box strong {
+      color: var(--primary);
+    }
+
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 14px;
+      border: 1px solid transparent;
+    }
+
+    .callout-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: #6B4400;
+    }
+
+    .callout-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: #124933;
+    }
+
+    .callout-red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: #741D1E;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .method-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .method-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      background: #FCFDFE;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .method-badge {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .method-badge.brick {
+      background: var(--accent);
+    }
+
+    .method-badge.green {
+      background: var(--green);
+    }
+
+    .method-content strong {
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       6. HERO ACCUEIL & CARTES DES 5 ÉTAPES
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 24px 22px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+
+    .hero-desc {
+      font-size: 14.8px;
+      color: #FDEEEF;
+      margin-bottom: 16px;
+      max-width: 680px;
+    }
+
+    .hero-desc p {
+      margin-bottom: 6px;
+    }
+
+    .hero-desc p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .roadmap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+      width: 100%;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .roadmap-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .roadmap-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .roadmap-card.complete .roadmap-num {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .roadmap-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .roadmap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .roadmap-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .roadmap-pct {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .roadmap-card.complete .roadmap-pct {
+      color: var(--green);
+    }
+
+    .roadmap-sub {
+      font-size: 13.3px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .mini-track {
+      height: 6px;
+      background: #EDF2F7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .roadmap-card.complete .mini-fill {
+      background: var(--green);
+    }
+
+    /* ==========================================================================
+       7. BOUTONS, TIROIRS (<details>), BLOCS COPIABLES & COMPARATIFS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-white:hover {
+      background: #FDF2F3;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn-copy {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--accent-border);
+      padding: 6px 11px;
+      font-size: 12.8px;
+      font-weight: 700;
+      border-radius: 7px;
+    }
+
+    .btn-copy:hover {
+      background: #F8DDE0;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+      background: #7B1E1F;
+    }
+
+    /* Barre basse : Précédent / J'ai terminé / Suivant */
+    .step-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 13.8px;
+      border: 1.5px solid var(--border-strong);
+      background: #F8FAFC;
+      color: var(--text);
+      transition: all var(--transition);
+    }
+
+    .done-toggle:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .done-toggle.checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    /* Tiroirs fermés par défaut */
+    details.drawer {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      margin-top: 10px;
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    details.drawer[open] {
+      border-color: var(--accent);
+      box-shadow: 0 2px 10px rgba(122, 28, 36, 0.06);
+    }
+
+    details.drawer summary {
+      list-style: none;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 14.3px;
+      color: var(--primary);
+      background: #FAFBFD;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    details.drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.drawer summary:hover {
+      background: var(--accent-soft);
+    }
+
+    details.drawer summary::after {
+      content: "▾";
+      font-size: 15px;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    details.drawer[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .drawer-body {
+      padding: 14px 15px;
+      border-top: 1px solid var(--border);
+      font-size: 14.2px;
+    }
+
+    .copy-box {
+      background: #F8FAFC;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+
+    .copy-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .copy-box-text {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+
+    .copy-box-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .compare-card {
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      font-size: 13.8px;
+    }
+
+    .compare-bad {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+    }
+
+    .compare-bad .compare-head {
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .compare-good {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+    }
+
+    .compare-good .compare-head {
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 480px;
+    }
+
+    table.clean-table th {
+      background: var(--primary);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 700;
+    }
+
+    table.clean-table td {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.clean-table tr:nth-child(even) td {
+      background: #FCFDFE;
+    }
+
+    /* ==========================================================================
+       8. PARTIE 2 : RÈGLE 4+1, FILTRES COMPÉTENCES & CONFIGURATEUR TEMPS RÉEL
+       ========================================================================== */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rule-bloc {
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .rule-bloc.bloc1 {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .rule-bloc.bloc2 {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+    }
+
+    .rule-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+
+    .rule-bloc.bloc1 .rule-tag { background: var(--primary); }
+    .rule-bloc.bloc2 .rule-tag { background: var(--green); }
+
+    .rule-big {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .rule-bloc.bloc2 .rule-big { color: var(--green); }
+
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill-tab {
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13.3px;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .pill-tab:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pill-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .pill-tab.bloc2-tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .comp-card {
+      background: #FCFDFE;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .comp-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .comp-code-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .comp-code-pill.b2 {
+      background: var(--green);
+    }
+
+    /* Configurateur 5 fiches */
+    .validator-banner {
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+    }
+
+    .validator-banner.valid {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #10452E;
+    }
+
+    .validator-banner.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      color: #6B4400;
+    }
+
+    .validator-banner.error {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #741D1E;
+    }
+
+    .activity-meter {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .act-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-muted);
+    }
+
+    .act-chip.covered {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .act-chip.missing {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .plan-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #FCFDFE;
+    }
+
+    .plan-row.bloc2-row {
+      border-color: var(--green-border);
+      background: #F6FCF9;
+    }
+
+    .plan-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .plan-fiche-label {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--primary);
+    }
+
+    .plan-bloc-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
+    .plan-row.bloc2-row .plan-bloc-tag {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .form-select, .form-input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 13.8px;
+      transition: border-color var(--transition);
+    }
+
+    .form-select:focus, .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(161, 51, 59, 0.14);
+    }
+
+    .plan-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .autocontrol-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      background: #F8FAFC;
+      margin-top: 14px;
+    }
+
+    .autocontrol-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .autocontrol-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .autocontrol-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       9. PARTIE 3 : BARRE CONTEXTE FICHE, ONGLETS DÉROULEMENT & BOÎTE À OUTILS
+       ========================================================================== */
+    .fiche-context-bar {
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fiche-context-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .fiche-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .fiche-btn {
+      border: 1px solid var(--border-strong);
+      background: #F8FAFC;
+      color: var(--primary);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .fiche-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .fiche-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .fiche-rubric-dots {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .r-dot {
+      width: 22px;
+      height: 20px;
+      border-radius: 5px;
+      background: #EDF2F7;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .r-dot.done {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .r-dot.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .fiche-meta-line {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fiche-meta-line strong {
+      color: var(--primary);
+    }
+
+    .qqoqc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .qqoqc-card {
+      background: #FCFDFE;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.8px;
+    }
+
+    .qqoqc-title {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    /* Assistant 4 onglets Déroulement */
+    .para-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .para-tab {
+      border: 1.5px solid var(--border-strong);
+      background: #F8FAFC;
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      font-size: 12.8px;
+      font-weight: 700;
+      text-align: center;
+      transition: all var(--transition);
+    }
+
+    .para-tab span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .para-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .para-tab.active span {
+      color: #F8D3D6;
+    }
+
+    .para-panel {
+      background: #FCFDFE;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .chip-group {
+      margin-bottom: 12px;
+    }
+
+    .chip-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .chip-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .word-chip {
+      border: 1px solid var(--accent-border);
+      background: #FFFFFF;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .word-chip:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       10. PARTIE 4 : MODÈLE COMMENTÉ (ACCORDÉON UNIQUE)
+       ========================================================================== */
+    .model-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 9px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .model-trigger {
+      width: 100%;
+      background: #F8FAFC;
+      border: none;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 14.3px;
+      color: var(--primary);
+    }
+
+    .model-trigger:hover {
+      background: var(--accent-soft);
+    }
+
+    .model-item.open {
+      border-color: var(--accent);
+      box-shadow: 0 2px 10px rgba(122, 28, 36, 0.06);
+    }
+
+    .model-item.open .model-trigger {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .model-body {
+      display: none;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .model-item.open .model-body {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .model-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .model-text p {
+      margin-bottom: 9px;
+    }
+
+    .model-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .model-why {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 13.3px;
+      color: #124933;
+    }
+
+    .model-why-title {
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    /* ==========================================================================
+       11. PARTIE 5 : FEU VERT & TRAME VIERGE
+       ========================================================================== */
+    .feuvert-banner {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border: 1.5px solid var(--border-strong);
+      background: #F8FAFC;
+    }
+
+    .feuvert-banner.ready {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .feuvert-banner.has-review {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      color: #6B4400;
+    }
+
+    .check-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: all var(--transition);
+    }
+
+    .check-item.status-ok {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+    }
+
+    .check-item.status-review {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+    }
+
+    .check-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .check-cat {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .check-text {
+      font-size: 14px;
+      color: var(--text);
+      margin: 2px 0 0;
+    }
+
+    .check-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .check-btn {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12.8px;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .check-btn.ok.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .check-btn.review.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .review-jump {
+      background: #FFFFFF;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12.3px;
+      font-weight: 700;
+    }
+
+    .review-jump:hover {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .trame-preview {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .trame-head {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+
+    .trame-subhead {
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--accent-border);
+      padding: 10px 14px;
+      font-size: 13.8px;
+      color: var(--text);
+    }
+
+    .trame-sec-title {
+      background: #F1F5F9;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--primary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trame-sec-body {
+      padding: 9px 14px;
+      font-size: 13.3px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       12. TOAST & MODAL PERSONNALISÉ (ZÉRO window.alert / window.confirm)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.8px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(92, 19, 26, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 999;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    #print-sheet {
+      display: none;
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE (Demi-écran 600px à côté de Word & Smartphone)
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .main-wrap {
+        margin-left: 0;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 4px 0 24px rgba(15, 23, 42, 0.18);
+      }
+      body.sidebar-mobile-open .sidebar {
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 660px) {
+      .progress-track {
+        width: 64px;
+      }
+      .compare-grid, .rule-grid, .plan-inputs-grid {
+        grid-template-columns: 1fr;
+      }
+      .model-item.open .model-body {
+        grid-template-columns: 1fr;
+      }
+      .para-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 16px;
+      }
+      .card-title {
+        font-size: 18.5px;
+      }
+      .step-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .step-footer .btn, .step-footer .done-toggle {
+        width: 100%;
+      }
+    }
+
+    /* ==========================================================================
+       14. IMPRESSION (@media print)
+       ========================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #000000;
+        font-size: 10.5pt;
+      }
+      .topbar, .app-shell, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      #print-sheet {
+        display: block !important;
+        padding: 0;
+        margin: 0;
+      }
+      .print-header {
+        border-bottom: 2px solid #7A1C24;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .print-header h1 {
+        font-size: 14.5pt;
+        color: #7A1C24;
+        margin: 0 0 4px;
+      }
+      .print-header p {
+        font-size: 9.5pt;
+        color: #333333;
+        margin: 0;
+      }
+      .print-section-title {
+        font-size: 11.5pt;
+        color: #7A1C24;
+        margin: 13px 0 6px;
+        border-left: 4px solid #7A1C24;
+        padding-left: 8px;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 11px;
+        font-size: 9.3pt;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #888;
+        padding: 5px 7px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .print-table th {
+        background: #FDF2F3;
+        color: #7A1C24;
+      }
+      .print-footer {
+        margin-top: 14px;
+        font-size: 8.5pt;
+        color: #555;
+        text-align: center;
+        border-top: 1px solid #CCC;
+        padding-top: 6px;
+      }
+    }
+  
+    .sidebar-portal-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      transition: all var(--transition);
+    }
+    .sidebar-portal-link:hover {
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+    .dl-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE SUPÉRIEURE FIXE -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle-btn" id="btn-toggle-sidebar" aria-label="Ouvrir ou fermer le menu des étapes" aria-expanded="false">☰</button>
+      <button type="button" class="brand-link" id="btn-brand-home" aria-label="Retour à l'accueil du guide">
+        <span class="brand-title-wrap">
+          <span class="brand-title">Guide Première PFMP (2 ans) &amp; 2 Fiches</span>
+          <span class="brand-badge">Sécurité Incendie • Bases SSIAP 1</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-right" aria-live="polite">
+      <span class="progress-label" id="global-pct-label">0 %</span>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progress-bar">
+        <div class="progress-fill" id="global-progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STRUCTURE PRINCIPALE : MENU LATÉRAL + CONTENU CENTRÉ -->
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Menu des étapes du guide">
+      <div class="sidebar-scroll" id="sidebar-nav-root"></div>
+      <div class="sidebar-footer">
+        <span class="sidebar-footer-note">Sauvegarde auto<br>sur cet appareil</span>
+        <button type="button" class="reset-btn" id="btn-open-reset">Réinitialiser</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <main class="app-main" id="app-root" role="main" aria-live="polite"></main>
+      <footer class="app-footer" role="contentinfo">
+        Lycée François Arago (Villeneuve-Saint-Georges) — Première BPMS • @B.DOL
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast de feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal de confirmation personnalisé -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <h2 class="modal-title" id="reset-modal-title">Réinitialiser ton espace ?</h2>
+      <p style="font-size:14.2px; color:var(--text-muted); margin-bottom:0;">
+        Toutes tes étapes cochées, ton plan des 2 fiches, ton suivi par fiche et ta grille « Feu Vert » enregistrés dans ce navigateur seront effacés. Pratique si tu utilises un poste partagé au lycée.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-reset">Annuler</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-confirm-reset">Oui, tout réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feuille dédiée à l'impression -->
+  <section id="print-sheet" aria-hidden="true"></section>
+
+  <!-- LOGIQUE APPLICATIVE JAVASCRIPT VANILLA (100 % HORS-LIGNE) -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         A. LES 2 FICHES CIBLÉES EN PREMIÈRE — BASES DU SSIAP 1
+         -------------------------------------------------------------------- */
+      const STORAGE_KEY = 'pfmp_1re_incendie_v1';
+
+      const FICHES_DEF = [
+        {
+          num: '01',
+          shortCode: 'A2.3C6',
+          pilier: 'SSIAP 1 — Mission 1 • Entretien élémentaire des moyens de secours',
+          bannerTitle: "FICHE D'ACTIVITÉ N° 01 • SSIAP 1 N° 1 — ENTRETIEN ÉLÉMENTAIRE DES MOYENS DE SECOURS",
+          title: 'Vérifier et maintenir en état les moyens de secours incendie',
+          activite: "Effectuer la vérification élémentaire des moyens de secours (extincteurs, RIA, BAES, déclencheurs manuels ou matériels d'engin)",
+          competence: "Contrôler l'état opérationnel des équipements de lutte contre l'incendie, identifier une défaillance et renseigner le suivi",
+          pont: 'Pont Terminale : A2.3C6 (Maintenir la capacité opérationnelle des matériels et équipements)',
+          amorceComp: "vérification élémentaire et maintien en condition opérationnelle des moyens de secours (bases SSIAP 1)",
+          examples: [
+            "Ronde périodique en ERP/IGH : contrôle visuel des extincteurs (visibilité, accessibilité, goupille plombée, manomètre en zone verte, étiquette annuelle), RIA, BAES, déclencheurs manuels, colonnes sèches.",
+            "OU vérification journalière matinale des matériels d'extinction dans les coffres du Fourgon Pompe-Tonne (FPT) en CIS + fiche d'anomalie / registre."
+          ]
+        },
+        {
+          num: '02',
+          shortCode: 'A2.2C1-C3',
+          pilier: 'SSIAP 1 — Mission 2 • Exploitation SSI, levée de doute & alerte',
+          bannerTitle: "FICHE D'ACTIVITÉ N° 02 • SSIAP 1 N° 2 — EXPLOITATION SSI, LEVÉE DE DOUTE & ALERTE",
+          title: 'Exploiter le SSI : interpréter une alarme, effectuer la levée de doute et alerter',
+          activite: "Participer au traitement d'une alarme feu ou d'un dérangement sur le SSI (lecture ECS/CMSI, levée de doute sécurisée et compte rendu)",
+          competence: "Localiser une zone de détection, appliquer la procédure de levée de doute dans les délais et transmettre un compte rendu ou une alerte structurée",
+          pont: "Pont Terminale : A2.2C1 (Interpréter l'alarme) / A2.2C2 (Levée de doute) / A2.2C3 (Alerter)",
+          amorceComp: "interprétation d'alarme SSI, conduite d'une levée de doute sécurisée et transmission d'alerte (bases SSIAP 1)",
+          examples: [
+            "Déclenchement d'une alarme feu restreinte ou d'un dérangement sur l'ECS/CMSI au PC Sécurité (détecteur optique, déclencheur manuel, poussières de travaux) OU exercice de gestion d'alarme SSI encadré.",
+            "Lecture de la zone de détection (ZD), gestion de la temporisation, déplacement sécurisé en binôme, test porte chaude, compte rendu radio clair au PC et procédure d'alerte 18/112."
+          ]
+        }
+      ];
+
+      /* --------------------------------------------------------------------
+         B. STRUCTURE DE NAVIGATION LINÉAIRE (19 MICRO-ÉTAPES)
+         -------------------------------------------------------------------- */
+      const NAV_GROUPS = [
+        {
+          id: 'p1',
+          num: '1',
+          title: 'Dossier Général (2 ans)',
+          shortDesc: 'Bilan Seconde & Première en 6 micro-étapes (Page de garde → Remerciements)',
+          steps: [
+            { id: '1.0', label: '1.0 Page de garde & Sommaire' },
+            { id: '1.1', label: '1.1 Introduction' },
+            { id: '1.2', label: '1.2 Présentation personnelle' },
+            { id: '1.3', label: '1.3 Lieux de PFMP (2 ans)' },
+            { id: '1.4', label: '1.4 Bilan compétences SSIAP 1' },
+            { id: '1.5', label: '1.5 Conclusion & Remerciements' }
+          ]
+        },
+        {
+          id: 'p2',
+          num: '2',
+          title: 'Préparer mes 2 Fiches',
+          shortDesc: 'Comprendre les 2 missions ciblées (SSIAP 1) et planifier tes 2 situations',
+          steps: [
+            { id: '2.1', label: '2.1 Les 2 missions ciblées' },
+            { id: '2.2', label: '2.2 Mon plan des 2 fiches' }
+          ]
+        },
+        {
+          id: 'p3',
+          num: '3',
+          title: 'Rédiger une Fiche pas à pas',
+          shortDesc: 'Cartouche + 6 rubriques guidées avec suivi par fiche (F01 et F02)',
+          steps: [
+            { id: '3.0', label: '3.0 Cartouche officiel' },
+            { id: '3.1', label: '3.1 Présentation structure' },
+            { id: '3.2', label: '3.2 Contexte (Q.Q.O.Q.C.)' },
+            { id: '3.3', label: '3.3 Ma place et mon rôle' },
+            { id: '3.4', label: '3.4 Déroulement (4 §)' },
+            { id: '3.5', label: '3.5 Résultats & Incidents' },
+            { id: '3.6', label: '3.6 Difficultés & Compétence' }
+          ]
+        },
+        {
+          id: 'p4',
+          num: '4',
+          title: 'Modèles commentés (1re)',
+          shortDesc: 'Fiche 02 complète commentée (SSIAP/ERP) + Extrait Fiche 01 en CIS (FPT)',
+          steps: [
+            { id: '4.1', label: '4.1 Modèle F02 (SSIAP / ERP)' },
+            { id: '4.2', label: '4.2 Extrait F01 (CIS / FPT)' }
+          ]
+        },
+        {
+          id: 'p5',
+          num: '5',
+          title: 'Feu Vert & Trame Word',
+          shortDesc: 'Auto-évaluation sur 10 critères, trame vierge copiable, Word & impression',
+          steps: [
+            { id: '5.1', label: '5.1 Contrôle « Feu Vert » (10)' },
+            { id: '5.2', label: '5.2 Trame, Word & Impression' }
+          ]
+        }
+      ];
+
+      const STEP_SEQUENCE = ['0'];
+      NAV_GROUPS.forEach(function (g) {
+        g.steps.forEach(function (s) {
+          STEP_SEQUENCE.push(s.id);
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         C. 10 CRITÈRES FEU VERT (TRAME PREMIÈRE) + MODÈLE COMMENTÉ FICHE 02
+         -------------------------------------------------------------------- */
+      const CHECKLIST_ITEMS = [
+        { id: 1, cat: 'Page de garde & Sommaire', text: 'Page de garde officielle complète (Lycée François Arago, Académie de Créteil, nom, classe de 1re BPMS) et Table des matières actualisée.', target: '1.0' },
+        { id: 2, cat: 'Dossier Général (2 ans)', text: 'Toutes les parties sont rédigées (Introduction, Présentation personnelle, Lieux de PFMP Seconde + Première, Bilan compétences, Conclusion & Remerciements).', target: '1.1' },
+        { id: 3, cat: 'Cohérence des 2 Fiches', text: 'Les 2 fiches couvrent bien les 2 missions ciblées des bases du SSIAP 1 : Vérification et maintien en état des moyens de secours (F01) et Exploitation du SSI, levée de doute & alerte (F02).', target: '2.2' },
+        { id: 4, cat: 'Structure (3 blocs)', text: 'Chaque fiche présente la structure en 6–10 lignes avec son statut/classement, ses MISSIONS et ses MOYENS (humains + matériels).', target: '3.1' },
+        { id: 5, cat: 'Contexte (Q.Q.O.Q.C.)', text: "On comprend immédiatement quand, où, quoi, avec qui et dans quelles conditions/risques s'est déroulée la situation.", target: '3.2' },
+        { id: 6, cat: 'Place & Rôle (S.P.R.)', text: 'Mon statut de stagiaire de Première et mes limites réglementaires/sécurité sont respectés, tout en montrant un rôle actif et concret.', target: '3.3' },
+        { id: 7, cat: 'Déroulement (Chrono & §)', text: "Le déroulement suit l'ordre chronologique en 4 vrais paragraphes (Avant → Technique → Communication/Aléa → Après), avec vocabulaire pro.", target: '3.4' },
+        { id: 8, cat: 'Résultats & Aléa', text: "J'ai donné des indicateurs concrets de réussite et analysé au moins un aléa, une anomalie ou un risque maîtrisé.", target: '3.5' },
+        { id: 9, cat: 'Difficulté & Compétence', text: "J'ai expliqué comment j'ai surmonté une difficulté réelle et fait le lien explicite avec la compétence visée.", target: '3.6' },
+        { id: 10, cat: 'Déontologie & Forme', text: 'Consignes grises supprimées, anonymisation stricte, zéro copier-coller Internet, Calibri/Arial taille 12 justifié et orthographe relue.', target: '0', openRules: true }
+      ];
+
+      const MODEL_SECTIONS = [
+        {
+          id: 'm0',
+          title: 'Cartouche officiel — FICHE 02 (Exploitation SSI)',
+          paragraphs: [
+            "<strong>FICHE D'ACTIVITÉ N° 02 • SSIAP 1 — EXPLOITATION SSI, LEVÉE DE DOUTE &amp; ALERTE</strong>",
+            "<strong>Activité :</strong> Participer au traitement d'une alarme feu ou d'un dérangement sur le SSI (lecture ECS/CMSI, levée de doute sécurisée et compte rendu)<br><strong>Compétences visées :</strong> Localiser une zone de détection, appliquer la procédure de levée de doute dans les délais et transmettre un compte rendu ou une alerte structurée<br><strong>Lien BPMS :</strong> Pont Terminale : A2.2C1 / A2.2C2 / A2.2C3<br><strong>PFMP / Date &amp; Lieu :</strong> Centre Commercial [Nom] (Service SSIAP) — Mardi 16 mars 2027 — PC Sécurité &amp; Niveau -1 (Réserves Sud)"
+          ],
+          why: 'Cartouche officiel de la trame de Première respecté et ligne Date & Lieu complétée avec précision.'
+        },
+        {
+          id: 'm1',
+          title: '1. Présentation de la structure (8 lignes)',
+          paragraphs: [
+            "Le service de sécurité incendie du centre commercial [Nom], implanté à [Ville] (Val-de-Marne), est assuré par une société prestataire sur un Établissement Recevant du Public (ERP) de 1re catégorie, type M (magasins de vente) et type N (restauration), soumis au règlement de sécurité contre l'incendie.",
+            "Conformément à l'arrêté SSIAP, ses missions principales sont la prévention des incendies, l'entretien élémentaire des moyens de secours, la sensibilisation des employés, l'alerte et l'accueil des secours publics, l'évacuation du public, l'intervention précoce et l'assistance à personne.",
+            "Ses moyens humains comprennent un chef de service (SSIAP 3), 2 chefs d'équipe (SSIAP 2) et 10 agents (SSIAP 1) assurant une présence permanente par vacations. Ses moyens matériels reposent sur un PC Sécurité doté d'un SSI de catégorie A (ECS/CMSI), 18 RIA, plus de 140 extincteurs, des systèmes de désenfumage, des colonnes sèches, des BAES, des radios numériques, une main courante informatisée et le registre de sécurité."
+          ],
+          why: 'Méthode en 3 blocs complète et synthétique : Identité + classement ERP, Missions SSIAP claires, Moyens humains + matériels précis (8 lignes, zéro blabla).'
+        },
+        {
+          id: 'm2',
+          title: '2. Description du contexte (6 lignes)',
+          paragraphs: [
+            "Le mardi 16 mars 2027 à 15h40, durant la vacation d'après-midi, une alarme feu restreinte s'est déclenchée sur l'Équipement de Contrôle et de Signalisation (ECS) au PC Sécurité, sur la zone de détection ZD 04 correspondant au couloir technique des réserves Sud (niveau -1). Environ 1 100 clients se trouvaient alors dans la galerie marchande. Le dispositif comprenait un chef d'équipe SSIAP 2 au PC et deux agents SSIAP 1 sur le terrain. Le risque principal concernait un départ de feu dans une zone de stockage contenant des cartons, pouvant propager des fumées vers les circulations publiques."
+          ],
+          why: 'Méthode Q.Q.O.Q.C. complète : quand, où (ZD 04), quoi, effectifs/public et risque précis identifié dès la lecture.'
+        },
+        {
+          id: 'm3',
+          title: '3. Ma place et mon rôle (6 lignes)',
+          paragraphs: [
+            "En tant qu'élève stagiaire de Première BPMS, j'agissais en binôme sous la responsabilité permanente de mon tuteur, agent SSIAP 1 titulaire. Ne disposant d'aucune habilitation autonome, je n'intervenais pas seul sur un risque actif et n'effectuais aucune manipulation ni aucun réarmement sur le SSI.",
+            "Positionné en patrouille au niveau 0 avec mon tuteur lors de l'appel radio, j'avais pour rôle de repérer l'accès le plus court vers la ZD 04, vérifier la vacuité des dégagements empruntés, porter un extincteur à eau pulvérisée en appui sécurisé, rester en retrait lors de l'ouverture des portes techniques et noter les horaires clés pour la main courante."
+          ],
+          why: 'Méthode S.P.R. exemplaire : statut & limites de Première clairs, placement exact précisé, rôle actif ET encadré.'
+        },
+        {
+          id: 'm4',
+          title: "4. Déroulement de l'activité (4 paragraphes chronologiques)",
+          paragraphs: [
+            "<strong>Paragraphe 1 (Avant) :</strong> Dans un premier temps, à 15h40, le chef d'équipe SSIAP 2 nous a transmis par radio le déclenchement d'une alarme feu sur le détecteur optique n°12 de la zone ZD 04 et a engagé la temporisation réglementaire de 3 minutes. Aussitôt, mon tuteur a accusé réception, vérifié la présence du passe technique, de la lampe torche et du bon fonctionnement radio, puis nous avons gagné l'escalier de service Sud d'un pas rapide mais maîtrisé.",
+            "<strong>Paragraphe 2 (Pendant — action technique) :</strong> Arrivés devant la porte coupe-feu d'accès au couloir technique à 15h41, j'ai saisi l'extincteur à eau pulvérisée avec additif situé à proximité pour rester en appui sécurisé à deux mètres en retrait. Conformément à la procédure, mon tuteur a observé l'absence de fumée sous la porte puis contrôlé sa température avec le dos de la main avant de l'entrouvrir prudemment. Aucune chaleur ni odeur de brûlé n'était perceptible, mais un voile blanc de poussière flottait sous le détecteur n°12.",
+            "<strong>Paragraphe 3 (Pendant — communication &amp; aléa) :</strong> En progressant jusqu'au local concerné à 15h42, nous avons constaté qu'un prestataire extérieur perçait une cloison en plâtre à proximité immédiate du détecteur, sans déclaration préalable au PC Sécurité. Immédiatement, mon tuteur a fait cesser le perçage avec calme et fermeté, vérifié l'absence de tout point chaud dans la réserve, puis passé un compte rendu radio clair et concis au PC (« Levée de doute négative sur ZD 04, absence de feu, poussières de travaux ») afin d'éviter une évacuation générale injustifiée.",
+            "<strong>Paragraphe 4 (Après) :</strong> Enfin, à 15h47, après ventilation complète du couloir et rappel de la procédure d'autorisation de travaux au responsable de la boutique, j'ai observé le chef d'équipe remettre le SSI en veille depuis le PC Sécurité. À 15h55, j'ai assisté mon tuteur pour consigner l'événement horodaté sur la main courante informatisée, puis nous avons réalisé un court débriefing sur notre délai de réaction et la qualité du message radio."
+          ],
+          why: '4 paragraphes chronologiques fluides : Avant (alerte, matériel), Pendant technique (test porte chaude, appui), Cause identifiée + CR radio clair, Après (remise en veille observée, main courante, RETEX). Vocabulaire SSIAP précis !'
+        },
+        {
+          id: 'm5',
+          title: "5. Résultats liés à l'activité et analyse des incidents (2 × 3 lignes)",
+          paragraphs: [
+            "L'objectif de la levée de doute a été pleinement atteint : la reconnaissance sur zone a été réalisée en moins de deux minutes (avant la fin de la temporisation), ce qui a évité une évacuation intempestive des 1 100 visiteurs et permis la remise en veille rapide du SSI.",
+            "L'incident analysé (déclenchement intempestif du détecteur optique) avait pour cause l'absence d'information du PC Sécurité avant des travaux poussiéreux. Pour prévenir toute récidive, le chef d'équipe a rappelé par écrit au responsable du magasin l'obligation de déclarer tous travaux générant poussières ou points chauds (permis de feu / consignation temporaire de zone)."
+          ],
+          why: 'Résultats chiffrés (< 2 min, 1 100 pers., SSI en veille) + analyse de l’aléa (fait / cause / mesure préventive).'
+        },
+        {
+          id: 'm6',
+          title: '6. Difficultés rencontrées et compétence acquise (2 × 3 lignes)',
+          paragraphs: [
+            "Ma principale difficulté a été de gérer la pression du compte à rebours de la temporisation tout en me repérant vite dans les couloirs techniques du sous-sol. Grâce aux conseils de mon tuteur (ne jamais courir pour éviter la chute et mémoriser les zones ZD lors des rondes calmes), j'ai gagné en maîtrise et en orientation.",
+            "Cette activité m'a permis de développer mes compétences en interprétation d'alarme SSI, conduite d'une levée de doute sécurisée et transmission d'alerte (bases SSIAP 1), notamment en apprenant à respecter les gestes devant une porte coupe-feu et à structurer un compte rendu radio concis."
+          ],
+          why: 'Difficulté honnête + solution concrète apprise + reprise explicite de la compétence visée (bases SSIAP 1).'
+        }
+      ];
+
+      /* --------------------------------------------------------------------
+         D. GESTION DE L'ÉTAT & PERSISTANCE LOCALSTORAGE (pfmp_1re_incendie_v1)
+         -------------------------------------------------------------------- */
+      function getDefaultState() {
+        return {
+          currentStep: '0',
+          completed: {},
+          plan: [
+            { structure: '', dateLieu: '', situation: '' },
+            { structure: '', dateLieu: '', situation: '' }
+          ],
+          autoCheck22: [false, false, false],
+          activeFiche: 0,
+          ficheRubrics: [{}, {}],
+          paraTab: 0,
+          openModelSection: 'm0',
+          checklist: {},
+          openRulesOnHome: false
+        };
+      }
+
+      function loadState() {
+        const def = getDefaultState();
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return def;
+          const p = JSON.parse(raw);
+          return {
+            currentStep: STEP_SEQUENCE.indexOf(p.currentStep) !== -1 ? p.currentStep : '0',
+            completed: p.completed && typeof p.completed === 'object' ? p.completed : {},
+            plan: Array.isArray(p.plan) && p.plan.length === 2 ? p.plan : def.plan,
+            autoCheck22: Array.isArray(p.autoCheck22) && p.autoCheck22.length === 3 ? p.autoCheck22 : def.autoCheck22,
+            activeFiche: typeof p.activeFiche === 'number' && (p.activeFiche === 0 || p.activeFiche === 1) ? p.activeFiche : 0,
+            ficheRubrics: Array.isArray(p.ficheRubrics) && p.ficheRubrics.length === 2 ? p.ficheRubrics : def.ficheRubrics,
+            paraTab: typeof p.paraTab === 'number' ? p.paraTab : 0,
+            openModelSection: typeof p.openModelSection === 'string' ? p.openModelSection : 'm0',
+            checklist: p.checklist && typeof p.checklist === 'object' ? p.checklist : {},
+            openRulesOnHome: false
+          };
+        } catch (e) {
+          return def;
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+
+      /* --------------------------------------------------------------------
+         E. UTILITAIRES : ÉCHAPPEMENT HTML, COPIE PRESSE-PAPIERS & TOAST
+         -------------------------------------------------------------------- */
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2100);
+      }
+
+      function copyToClipboard(text, label) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast(label ? '✓ ' + label : '✓ Copié !');
+            return;
+          }
+        } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(label ? '✓ ' + label : '✓ Copié !');
+          }).catch(function () {
+            showToast('Sélectionne le texte pour le copier.');
+          });
+        } else {
+          showToast('Sélectionne le texte pour le copier.');
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         F. PROGRESSION & VALIDATION DU PLAN DES 2 FICHES
+         -------------------------------------------------------------------- */
+      function isStepDone(stepId) {
+        if (stepId === '5.1') {
+          let okCount = 0;
+          CHECKLIST_ITEMS.forEach(function (it) {
+            if (state.checklist[it.id] === 'ok') okCount++;
+          });
+          return okCount === CHECKLIST_ITEMS.length;
+        }
+        return Boolean(state.completed[stepId]);
+      }
+
+      function getGroupProgress(group) {
+        let done = 0;
+        group.steps.forEach(function (s) {
+          if (isStepDone(s.id)) done++;
+        });
+        const total = group.steps.length;
+        return { done: done, total: total, pct: Math.round((done / total) * 100) };
+      }
+
+      function getGlobalProgress() {
+        let done = 0;
+        let total = 0;
+        NAV_GROUPS.forEach(function (g) {
+          const p = getGroupProgress(g);
+          done += p.done;
+          total += p.total;
+        });
+        return { done: done, total: total, pct: total ? Math.round((done / total) * 100) : 0 };
+      }
+
+      function getFicheRubricCount(ficheIdx) {
+        const obj = state.ficheRubrics[ficheIdx] || {};
+        const keys = ['3.1', '3.2', '3.3', '3.4', '3.5', '3.6'];
+        let count = 0;
+        keys.forEach(function (k) {
+          if (obj[k]) count++;
+        });
+        return count;
+      }
+
+      function validatePlan() {
+        const f1 = state.plan[0] || {};
+        const f2 = state.plan[1] || {};
+        const f1Ok = Boolean((f1.structure || '').trim() && (f1.situation || '').trim());
+        const f2Ok = Boolean((f2.structure || '').trim() && (f2.situation || '').trim());
+        const datesOk = Boolean((f1.dateLieu || '').trim() && (f2.dateLieu || '').trim());
+        const issues = [];
+        if (!f1Ok) issues.push("Renseigne la structure d'accueil et la situation vécue pour la Fiche 01 (Moyens de secours).");
+        if (!f2Ok) issues.push("Renseigne la structure d'accueil et la situation vécue pour la Fiche 02 (Exploitation SSI / Levée de doute).");
+        if (f1Ok && f2Ok && !datesOk) issues.push("Pense à ajouter la date et le lieu précis pour pré-remplir automatiquement tes cartouches.");
+        const isValid = f1Ok && f2Ok;
+        return { isValid: isValid, f1Ok: f1Ok, f2Ok: f2Ok, datesOk: datesOk, issues: issues };
+      }
+
+      /* --------------------------------------------------------------------
+         G. NAVIGATION & SIDEBAR RESPONSIVE
+         -------------------------------------------------------------------- */
+      function closeMobileSidebar() {
+        document.body.classList.remove('sidebar-mobile-open');
+        const ov = document.getElementById('sidebar-overlay');
+        if (ov) ov.classList.remove('visible');
+        const btn = document.getElementById('btn-toggle-sidebar');
+        if (btn && window.innerWidth <= 980) btn.setAttribute('aria-expanded', 'false');
+      }
+
+      function toggleSidebar() {
+        const btn = document.getElementById('btn-toggle-sidebar');
+        if (window.innerWidth <= 980) {
+          const willOpen = !document.body.classList.contains('sidebar-mobile-open');
+          document.body.classList.toggle('sidebar-mobile-open', willOpen);
+          document.getElementById('sidebar-overlay').classList.toggle('visible', willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        } else {
+          const willCollapse = !document.body.classList.contains('sidebar-collapsed');
+          document.body.classList.toggle('sidebar-collapsed', willCollapse);
+          btn.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
+        }
+      }
+
+      function goTo(stepId, opts) {
+        if (STEP_SEQUENCE.indexOf(stepId) === -1) stepId = '0';
+        state.currentStep = stepId;
+        state.openRulesOnHome = Boolean(opts && opts.openRules);
+        saveState();
+        closeMobileSidebar();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function resumeWork() {
+        for (let i = 1; i < STEP_SEQUENCE.length; i++) {
+          if (!isStepDone(STEP_SEQUENCE[i])) {
+            goTo(STEP_SEQUENCE[i]);
+            return;
+          }
+        }
+        goTo('5.1');
+      }
+
+      /* --------------------------------------------------------------------
+         H. RENDU DU MENU LATÉRAL & BARRE DE PROGRESSION
+         -------------------------------------------------------------------- */
+      function renderSidebarAndHeader() {
+        const global = getGlobalProgress();
+        document.getElementById('global-pct-label').textContent = global.pct + ' %';
+        document.getElementById('global-progress-fill').style.width = global.pct + '%';
+        document.getElementById('global-progress-bar').setAttribute('aria-valuenow', String(global.pct));
+
+        let navHtml = `
+          <a href="index.html" class="sidebar-portal-link">← Portail des guides 1re BPMS</a>
+          <button type="button" class="sidebar-home-btn ${state.currentStep === '0' ? 'active' : ''}" data-nav-step="0">
+            <span>🏠 Accueil &amp; Mode d'emploi</span>
+          </button>
+        `;
+
+        NAV_GROUPS.forEach(function (g) {
+          const gp = getGroupProgress(g);
+          const containsCurrent = g.steps.some(function (s) { return s.id === state.currentStep; });
+          let subHtml = '';
+          g.steps.forEach(function (s) {
+            const done = isStepDone(s.id);
+            const active = state.currentStep === s.id;
+            subHtml += `
+              <li>
+                <button type="button" class="nav-sub-btn ${active ? 'active' : ''} ${done ? 'done' : ''}" data-nav-step="${s.id}">
+                  <span class="nav-status-icon">${done ? '✓' : (active ? '●' : '')}</span>
+                  <span>${s.label}</span>
+                </button>
+              </li>
+            `;
+          });
+
+          navHtml += `
+            <div class="nav-group ${containsCurrent ? 'current-group' : ''}">
+              <button type="button" class="nav-group-head" data-nav-step="${g.steps[0].id}">
+                <span>${g.num}. ${g.title}</span>
+                <span class="nav-group-pct ${gp.pct === 100 ? 'done' : ''}">${gp.pct === 100 ? '✓' : gp.done + '/' + gp.total}</span>
+              </button>
+              <ul class="nav-sublist">${subHtml}</ul>
+            </div>
+          `;
+        });
+
+        const root = document.getElementById('sidebar-nav-root');
+        root.innerHTML = navHtml;
+        root.querySelectorAll('[data-nav-step]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            goTo(btn.getAttribute('data-nav-step'));
+          });
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         I. BARRE CONTEXTE FICHE (F01 / F02) & PIED D'ÉTAPE
+         -------------------------------------------------------------------- */
+      function renderStepFooter(stepId) {
+        const seqIdx = STEP_SEQUENCE.indexOf(stepId);
+        const prevId = seqIdx > 0 ? STEP_SEQUENCE[seqIdx - 1] : null;
+        const nextId = seqIdx < STEP_SEQUENCE.length - 1 ? STEP_SEQUENCE[seqIdx + 1] : null;
+
+        const prevLabel = prevId === '0' ? '← Accueil' : '← Précédent';
+        const nextLabel = nextId ? 'Suivant →' : '🏠 Retour Accueil';
+
+        const isP3 = stepId.indexOf('3.') === 0;
+        const isDone = isStepDone(stepId);
+        const fIdx = state.activeFiche;
+        const isFicheRubricDone = isP3 && state.ficheRubrics[fIdx] && state.ficheRubrics[fIdx][stepId];
+
+        let middleBtn = '';
+        if (stepId === '5.1') {
+          middleBtn = `<span style="font-size:13px; font-weight:700; color:var(--text-muted);">Coche les 10 critères ci-dessus</span>`;
+        } else if (isP3) {
+          const checked = Boolean(isFicheRubricDone);
+          middleBtn = `
+            <button type="button" class="done-toggle ${checked ? 'checked' : ''}" data-toggle-step="${stepId}">
+              ${checked ? '✓ Fait pour Fiche 0' + (fIdx + 1) : "☐ J'ai terminé cette étape (Fiche 0" + (fIdx + 1) + ")"}
+            </button>
+          `;
+        } else {
+          middleBtn = `
+            <button type="button" class="done-toggle ${isDone ? 'checked' : ''}" data-toggle-step="${stepId}">
+              ${isDone ? "✓ J'ai terminé cette étape" : "☐ J'ai terminé cette étape ✓"}
+            </button>
+          `;
+        }
+
+        return `
+          <div class="step-footer">
+            <button type="button" class="btn btn-secondary" data-jump-step="${prevId || '0'}">${prevLabel}</button>
+            ${middleBtn}
+            <button type="button" class="btn btn-primary" data-jump-step="${nextId || '0'}">${nextLabel}</button>
+          </div>
+        `;
+      }
+
+      function renderFicheContextBar(currentStepId) {
+        const fIdx = state.activeFiche;
+        const fDef = FICHES_DEF[fIdx];
+        const fData = state.plan[fIdx] || {};
+        const rubricDoneCount = getFicheRubricCount(fIdx);
+
+        let btns = '';
+        for (let i = 0; i < 2; i++) {
+          const cnt = getFicheRubricCount(i);
+          btns += `<button type="button" class="fiche-btn ${i === fIdx ? 'active' : ''}" data-select-fiche="${i}">F0${i + 1} · ${FICHES_DEF[i].shortCode}${cnt === 6 ? ' ✓' : ''}</button>`;
+        }
+
+        const rKeys = [
+          { id: '3.1', short: 'R1' },
+          { id: '3.2', short: 'R2' },
+          { id: '3.3', short: 'R3' },
+          { id: '3.4', short: 'R4' },
+          { id: '3.5', short: 'R5' },
+          { id: '3.6', short: 'R6' }
+        ];
+        let dots = '';
+        rKeys.forEach(function (rk) {
+          const isOk = Boolean(state.ficheRubrics[fIdx] && state.ficheRubrics[fIdx][rk.id]);
+          const isCur = currentStepId === rk.id;
+          dots += `<button type="button" class="r-dot ${isOk ? 'done' : ''} ${isCur ? 'current' : ''}" data-jump-step="${rk.id}" title="Aller à la rubrique ${rk.short}">${rk.short}</button>`;
+        });
+
+        const metaText = `<span><strong>Fiche ${fDef.num} :</strong> ${esc(fDef.title)}${fData.structure ? ' • ' + esc(fData.structure) : ''}</span>`;
+
+        return `
+          <div class="fiche-context-bar">
+            <div class="fiche-context-top">
+              <div class="fiche-btns">
+                <span style="font-size:12px; font-weight:700; color:var(--text-muted); margin-right:3px;">Fiche active :</span>
+                ${btns}
+              </div>
+              <div class="fiche-rubric-dots">
+                <span>Rubriques (${rubricDoneCount}/6) :</span>
+                ${dots}
+              </div>
+            </div>
+            <div class="fiche-meta-line">${metaText}</div>
+          </div>
+        `;
+      }
+
+      /* --------------------------------------------------------------------
+         J. RENDU DES ÉCRANS (ACCUEIL + PARTIES 1 À 5)
+         -------------------------------------------------------------------- */
+
+      function renderHome() {
+        const global = getGlobalProgress();
+        const ctaText = global.done === 0
+          ? 'Commencer par l’Étape 1 →'
+          : (global.pct === 100 ? 'Consulter mon Feu Vert →' : 'Reprendre où je me suis arrêté →');
+
+        let cards = '';
+        NAV_GROUPS.forEach(function (g) {
+          const p = getGroupProgress(g);
+          const complete = p.pct === 100;
+          cards += `
+            <button type="button" class="roadmap-card ${complete ? 'complete' : ''}" data-jump-step="${g.steps[0].id}">
+              <div class="roadmap-num">${complete ? '✓' : g.num}</div>
+              <div class="roadmap-body">
+                <div class="roadmap-top">
+                  <span class="roadmap-title">Étape ${g.num} — ${g.title}</span>
+                  <span class="roadmap-pct">${p.done}/${p.total} (${p.pct} %)</span>
+                </div>
+                <div class="roadmap-sub">${g.shortDesc}</div>
+                <div class="mini-track"><div class="mini-fill" style="width:${p.pct}%"></div></div>
+              </div>
+            </button>
+          `;
+        });
+
+        return `
+          <div class="view-container">
+            <section class="card hero-card">
+              <span class="hero-pill">Première Bac Pro Métiers de la Sécurité (1re BPMS) • Validation des bases du SSIAP 1</span>
+              <h1 class="hero-title">Réussir son Dossier de PFMP (2 ans) et ses 2 Fiches d'Activités — Dominante « Sécurité Incendie »</h1>
+              <div class="hero-desc">
+                <p>Ton dossier d'expériences professionnelles de Première constitue une étape décisive vers la Terminale et l'épreuve orale du Bac Pro. Il comprend <strong>(1) un Dossier Général</strong> (bilan de tes 2 années de PFMP : Seconde et Première) et <strong>(2) 2 Fiches d'Activités Professionnelles</strong> validant deux missions fondamentales des bases du SSIAP 1.</p>
+                <p><strong>Ta règle d'or en Première :</strong> Ne rédige jamais au hasard. Suis les 5 étapes dans l'ordre en parallèle de ta trame Word, puis coche chaque étape validée.</p>
+              </div>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-white" id="btn-resume-work">${ctaText}</button>
+                <a href="trames/Trame_Premiere_PFMP_2_Fiches_Incendie.docx" download class="btn btn-secondary" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);">📥 Trame Word (.docx)</a>
+                <span style="font-size:13.2px; color:#FCE8EA; font-weight:700;">Avancement : ${global.done} / ${global.total} micro-étapes</span>
+              </div>
+            </section>
+
+            <h2 style="font-size:15.5px; color:var(--primary); margin:0 0 10px 2px;">Ta feuille de route en autonomie (5 grandes étapes)</h2>
+            <div class="roadmap-grid">${cards}</div>
+
+            <details class="drawer" ${state.openRulesOnHome ? 'open' : ''}>
+              <summary>⚖️ Règles de forme, de déontologie et de sécurité (obligatoires pour tout le dossier)</summary>
+              <div class="drawer-body">
+                <ul class="method-list" style="margin-bottom:0;">
+                  <li class="method-item">
+                    <span class="method-badge">1</span>
+                    <div class="method-content">
+                      <strong>Mise en page &amp; trame :</strong> Remplace chaque consigne en gris italique <code>[entre crochets]</code> par ton texte en <strong>Calibri ou Arial taille 12, texte justifié, interligne 1,15</strong>, puis supprime tous les encadrés de consignes avant impression. Double-clique en haut de la page 2 pour inscrire ton <strong>NOM et Prénom</strong> dans l'en-tête et actualise la table des matières en dernier.
+                    </div>
+                  </li>
+                  <li class="method-item">
+                    <span class="method-badge brick">2</span>
+                    <div class="method-content">
+                      <strong>Secret professionnel &amp; Anonymisation :</strong> Ne cite <strong>JAMAIS</strong> le nom réel d'une victime, d'un sinistré ou d'un usager (« un usager », « Mme X », « la victime », « un employé »). Ne diffuse aucune information confidentielle (<strong>codes d'accès SSI, fréquences radio internes, plans sensibles</strong>).
+                    </div>
+                  </li>
+                  <li class="method-item">
+                    <span class="method-badge" style="background:var(--amber);">3</span>
+                    <div class="method-content">
+                      <strong>Travail personnel :</strong> Zéro copier-coller depuis Internet, Wikipédia ou le site d'un SDIS/d'une entreprise. Reformule toujours avec tes propres mots.
+                    </div>
+                  </li>
+                  <li class="method-item">
+                    <span class="method-badge" style="background:var(--red);">4</span>
+                    <div class="method-content">
+                      <strong>Limites réglementaires du stagiaire de Première :</strong> Tu n'es pas agent titulaire en poste autonome : tu n'interviens <strong>JAMAIS seul</strong> face à un feu réel ou dans un local enfumé, tu ne manipules ni ne réarmes seul un SSI sans ordre et supervision directe, tu ne signes pas seul le registre de sécurité, et tes gestes de secours restent strictement limités au niveau SST/PSC acquis.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        `;
+      }
+
+      // --- PARTIE 1 : DOSSIER GÉNÉRAL (2 ANS — 1.0 à 1.5) ---
+      function renderPart1(stepId) {
+        let content = '';
+
+        if (stepId === '1.0') {
+          const blocGarde = "LYCÉE FRANÇOIS ARAGO\nPREMIÈRE BAC PRO MÉTIERS DE LA SÉCURITÉ (1re BPMS)\n\nDOSSIER D'EXPÉRIENCES PROFESSIONNELLES\nBilan des 2 années de PFMP (Seconde & Première) et 2 Fiches d'Activités Professionnelles\nDOMINANTE « SÉCURITÉ INCENDIE » — Bases du SSIAP 1\n\nNom et prénom : [NOM Prénom]\nAnnée scolaire : 2026 – 2027\nAcadémie : CRÉTEIL\nLycée François ARAGO, 36 avenue de l'Europe, 94190 Villeneuve-Saint-Georges";
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 1 • Dossier Général (1.0)</span>
+                <h1 class="card-title">Page de garde, En-tête &amp; Table des matières</h1>
+              </div>
+              <span class="volume-badge">Pages 1 et 2</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Donner une première impression officielle, propre et sans faute dès l'ouverture de ta trame Word de Première.</div>
+            <ul class="method-list">
+              <li class="method-item">
+                <span class="method-badge">P.1</span>
+                <div class="method-content">
+                  <strong>Page de garde :</strong> Complète les champs officiels de ta trame Word sans modifier la mise en forme : <strong>NOM et Prénom</strong>, classe (<strong>Première Bac Pro Métiers de la Sécurité — 1re BPMS</strong>), année scolaire (<strong>2026 – 2027</strong>), <strong>Académie : CRÉTEIL</strong> et <strong>Lycée François ARAGO, 36 avenue de l'Europe, 94190 Villeneuve-Saint-Georges</strong>. Supprime l'encadré <em>Mode d'emploi en autonomie</em> avant impression.
+                </div>
+              </li>
+              <li class="method-item">
+                <span class="method-badge brick">P.2</span>
+                <div class="method-content">
+                  <strong>En-tête &amp; Table des matières (page 2) :</strong> Double-clique en haut de la page 2 pour inscrire ton <strong>NOM et Prénom</strong> dans l'en-tête. Une fois le dossier général et les 2 fiches entièrement rédigés, actualise la table des matières en dernier.
+                </div>
+              </li>
+            </ul>
+            <div style="margin-bottom:8px;">
+              <button type="button" class="btn btn-copy" data-copy="${esc(blocGarde)}" data-copy-label="Mentions de page de garde copiées !">📋 Copier les mentions officielles</button>
+            </div>
+            <details class="drawer">
+              <summary>💡 Astuce Word : actualiser la table des matières en dernier</summary>
+              <div class="drawer-body">
+                Fais un <strong>clic droit</strong> sur le sommaire → <strong>« Mettre à jour les champs »</strong> → <strong>« Mettre à jour toute la table »</strong>, puis supprime l'encadré de consigne jaune/rose au-dessus.
+              </div>
+            </details>
+          `;
+        } else if (stepId === '1.1') {
+          const amorce = "Actuellement élève en classe de Première Bac Pro Métiers de la Sécurité au lycée François Arago, j'ai effectué deux années de PFMP dont deux stages complémentaires cette année : l'un en sûreté et l'autre en sécurité incendie. Ce dossier retrace mon parcours et présente deux activités professionnelles permettant de valider les bases du SSIAP 1...";
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 1 • Dossier Général (1.1)</span>
+                <h1 class="card-title">1. Introduction</h1>
+              </div>
+              <span class="volume-badge">½ page • 3 paragraphes</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Présenter ta formation en 1re BPMS, expliquer l'intérêt de tes 2 années de PFMP et annoncer le plan du dossier.</div>
+            <ul class="method-list">
+              <li class="method-item"><span class="method-badge">§1</span><div class="method-content"><strong>Ta formation :</strong> Présente ta classe (Première Bac Pro Métiers de la Sécurité au lycée François Arago de Villeneuve-Saint-Georges) et l'objectif de ce dossier à dominante sécurité incendie (bases du SSIAP 1).</div></li>
+              <li class="method-item"><span class="method-badge">§2</span><div class="method-content"><strong>Sens des 2 années de PFMP :</strong> Explique ce que t'ont apporté tes stages de Seconde et tes 2 périodes de Première (1 en Sûreté / Sécurité privée et 1 en Sécurité Incendie) pour relier les cours à la réalité du terrain.</div></li>
+              <li class="method-item"><span class="method-badge">§3</span><div class="method-content"><strong>Annonce du plan :</strong> Présente clairement les parties : présentation personnelle, lieux de PFMP (2 ans), bilan des compétences, conclusion/remerciements, puis tes <strong>2 fiches d'activités professionnelles</strong>.</div></li>
+            </ul>
+            <details class="drawer">
+              <summary>✍️ Amorce conseillée prête à copier</summary>
+              <div class="drawer-body">
+                <div class="copy-box">
+                  <div class="copy-box-text">« ${amorce} »</div>
+                  <div class="copy-box-actions"><button type="button" class="btn btn-copy" data-copy="${esc(amorce)}">Copier l'amorce</button></div>
+                </div>
+              </div>
+            </details>
+          `;
+        } else if (stepId === '1.2') {
+          const exPerso = "Titulaire du SST et pratiquant un sport collectif, j'ai développé rigueur, sang-froid et esprit d'équipe. En Terminale, je vise la dominante Sécurité Incendie afin de préparer le SSIAP 1 puis le concours de sapeur-pompier professionnel...";
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 1 • Dossier Général (1.2)</span>
+                <h1 class="card-title">2. Présentation personnelle</h1>
+              </div>
+              <span class="volume-badge">½ à ¾ page • 4 §</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Permettre au lecteur de comprendre qui tu es, ce qui t'a motivé et comment se précise ton projet pour la Terminale et l'après-Bac.</div>
+            <ul class="method-list">
+              <li class="method-item"><span class="method-badge">§1</span><div class="method-content"><strong>Parcours scolaire :</strong> Parcours depuis la classe de 3e, choix du Bac Pro Métiers de la Sécurité, bilan de la Seconde et de la Première.</div></li>
+              <li class="method-item"><span class="method-badge">§2</span><div class="method-content"><strong>Motivations &amp; valeurs :</strong> Intérêt concret pour la sécurité incendie, la prévention en ERP/IGH et l'assistance aux personnes (<strong>rigueur technique, sang-froid, entraide, réactivité, esprit d'équipe</strong>).</div></li>
+              <li class="method-item"><span class="method-badge">§3</span><div class="method-content"><strong>Engagements &amp; certifications :</strong> Premiers diplômes ou activités utiles au métier (<strong>SST, PSC, sport, Classe Cadet / Classe Défense, JSP, bénévolat</strong>…).</div></li>
+              <li class="method-item"><span class="method-badge">§4</span><div class="method-content"><strong>Projet d'orientation :</strong> Dominante envisagée en Terminale (Sécurité Incendie) et pistes post-Bac (<strong>SSIAP 1 puis SSIAP 2, concours SPP / BSPP, BTS MOS</strong>…).</div></li>
+            </ul>
+            <details class="drawer">
+              <summary>🎯 Conseil anti-clichés &amp; Exemple copiable</summary>
+              <div class="drawer-body">
+                <div class="callout callout-amber" style="margin-top:0;">
+                  <span class="callout-title">⚠️ Évite les clichés vagues</span>
+                  N'écris pas « j'aime l'action » ou « je veux sauver des vies ». Cite une valeur concrète et un engagement ou une expérience réelle.
+                </div>
+                <div class="copy-box">
+                  <div class="copy-box-text">« ${exPerso} »</div>
+                  <div class="copy-box-actions"><button type="button" class="btn btn-copy" data-copy="${esc(exPerso)}">Copier l'exemple</button></div>
+                </div>
+              </div>
+            </details>
+          `;
+        } else if (stepId === '1.3') {
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 1 • Dossier Général (1.3)</span>
+                <h1 class="card-title">3. Présentation des lieux de PFMP (2 ans)</h1>
+              </div>
+              <span class="volume-badge">1 à 1,5 page</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Synthétiser chronologiquement tes <strong>4 périodes de PFMP sur 2 ans</strong> (Seconde + Première), en faisant bien apparaître l'alternance Sûreté &amp; Sécurité Incendie.</div>
+            <ul class="method-list">
+              <li class="method-item"><span class="method-badge">1</span><div class="method-content"><strong>Tableau récapitulatif des 2 années :</strong> Complète les 4 lignes (Seconde PFMP 1 Sûreté, Seconde PFMP 2 Incendie, Première PFMP 3 Sûreté, Première PFMP 4 Incendie).</div></li>
+              <li class="method-item"><span class="method-badge">2</span><div class="method-content"><strong>Deux paragraphes de synthèse :</strong> Un pour l'année de <strong>Seconde</strong> (5 à 6 lignes : statut, grandes missions, apports) et un pour l'année de <strong>Première</strong> (6 à 8 lignes : stage Sûreté + stage Sécurité Incendie, en insistant sur la structure incendie et ta montée en autonomie).</div></li>
+            </ul>
+            <div class="callout callout-amber">
+              <span class="callout-title">⚠️ Ne confonds pas avec les Fiches d'Activités !</span>
+              Ici, tu fais une synthèse globale de ton parcours sur 2 ans. Tu détailleras précisément les <strong>moyens humains et matériels</strong> de la structure dans la rubrique 1 de chaque Fiche d'Activité.
+            </div>
+            <details class="drawer">
+              <summary>📊 Modèle de tableau récapitulatif des 2 années (4 PFMP)</summary>
+              <div class="drawer-body">
+                <div class="table-wrap">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th>Année &amp; Période</th>
+                        <th>Dates &amp; durée</th>
+                        <th>Structure d'accueil</th>
+                        <th>Domaine / Secteur</th>
+                        <th>Missions principales réalisées / observées</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Seconde<br>PFMP 1 (Sûreté)</strong></td>
+                        <td>Ex : Nov. 2025 (3 sem.)</td>
+                        <td>Société [Nom] — Site [Ville]</td>
+                        <td>Sûreté / Sécurité privée</td>
+                        <td>Découverte du secteur, observation de l'accueil, repérage des issues et rondes accompagnées.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Seconde<br>PFMP 2 (Incendie)</strong></td>
+                        <td>Ex : Mai 2026 (3 sem.)</td>
+                        <td>Service SSIAP [ERP-IGH] ou CIS [Ville]</td>
+                        <td>Sécurité Incendie</td>
+                        <td>Observation du PC Sécurité et du SSI, découverte des consignes de prévention et moyens de secours.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Première<br>PFMP 3 (Sûreté)</strong></td>
+                        <td>Ex : Nov. 2026 (4 sem.)</td>
+                        <td>Société [Nom] — Site [Ville]</td>
+                        <td>Sûreté / Sécurité privée</td>
+                        <td>Contrôle d'accès, filtrage, rondes sûreté, observation vidéoprotection au PC, main courante.</td>
+                      </tr>
+                      <tr style="background:var(--accent-soft);">
+                        <td><strong style="color:var(--primary);">Première<br>PFMP 4 (Incendie)</strong></td>
+                        <td>Ex : Mars 2027 (4 sem.)</td>
+                        <td>Service SSIAP [ERP-IGH] ou CIS [Ville]</td>
+                        <td><strong style="color:var(--primary);">Sécurité Incendie</strong></td>
+                        <td>Ronde prévention incendie, vérification extincteurs/RIA/BAES, alarme SSI &amp; levée de doute, évacuation / secours.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          `;
+        } else if (stepId === '1.4') {
+          const exEvol = "En Seconde, j'étais surtout en posture d'observation au PC Sécurité. En Première, j'ai gagné en rigueur technique et en sang-froid pour participer activement aux vérifications des moyens de secours et aux levées de doute sous supervision.";
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 1 • Dossier Général (1.4)</span>
+                <h1 class="card-title">4. Bilan des compétences acquises (Bases SSIAP 1)</h1>
+              </div>
+              <span class="volume-badge">Volume : 1 page</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Dresser le bilan global de tes acquis au bout de 2 ans en lien avec les bases du SSIAP 1, <strong>sans recopier tes 2 fiches</strong>.</div>
+            <ul class="method-list">
+              <li class="method-item"><span class="method-badge">1</span><div class="method-content"><strong>Savoirs &amp; cadre réglementaire :</strong> Réglementation ERP/IGH (types, catégories, dégagements, compartimentage), classes de feux (A, B, C, D, F), principes du SSI (cat. A, ECS/CMSI, ZD/ZS), arrêté SSIAP, bases secourisme et sûreté.</div></li>
+              <li class="method-item"><span class="method-badge brick">2</span><div class="method-content"><strong>Savoir-faire opérationnels :</strong> Ronde de prévention, vérification extincteurs/RIA/BAES/DM/colonnes sèches, lecture d'alarme et levée de doute, évacuation, extincteur en exercice, assistance à victime, main courante et registre.</div></li>
+              <li class="method-item"><span class="method-badge green">3</span><div class="method-content"><strong>Savoir-être &amp; évolution (Seconde → Première) :</strong> Ponctualité, rigueur, sang-froid, sens de l'observation, communication radio claire, respect strict des consignes de sécurité.</div></li>
+            </ul>
+            <details class="drawer">
+              <summary>✨ Astuce pour briller : montrer ton évolution Seconde → Première</summary>
+              <div class="drawer-body">
+                <div class="copy-box">
+                  <div class="copy-box-text">« ${exEvol} »</div>
+                  <div class="copy-box-actions"><button type="button" class="btn btn-copy" data-copy="${esc(exEvol)}">Copier l'exemple</button></div>
+                </div>
+              </div>
+            </details>
+          `;
+        } else {
+          const exMerci = "Je tiens à exprimer ma sincère gratitude envers les responsables de structure, chefs de service et tuteurs de PFMP qui m'ont accueilli et transmis les bases de leur métier durant ces deux années. Je remercie également les équipes de terrain pour leur intégration bienveillante, la direction et les enseignants du lycée François Arago pour leur accompagnement, ainsi que ma famille pour son soutien constant.";
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 1 • Dossier Général (1.5)</span>
+                <h1 class="card-title">5. Conclusion et Remerciements</h1>
+              </div>
+              <span class="volume-badge">Volume : ½ à 1 page</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Clôturer le bilan de tes 2 premières années avec maturité, te projeter vers la Terminale et remercier les professionnels dans l'ordre hiérarchique.</div>
+            <ul class="method-list">
+              <li class="method-item"><span class="method-badge">C1</span><div class="method-content"><strong>Conclusion — §1 (Bilan des 2 ans) :</strong> Ce que tes deux premières années de Bac Pro et tes PFMP t'ont apporté sur le plan technique et humain.</div></li>
+              <li class="method-item"><span class="method-badge">C2</span><div class="method-content"><strong>Conclusion — §2 (Cap sur la Terminale) :</strong> Points à renforcer l'an prochain, préparation à l'oral du Bac, validation des bases SSIAP 1 et ouverture sur ton projet pro.</div></li>
+              <li class="method-item"><span class="method-badge brick">R</span><div class="method-content"><strong>Remerciements (ordre hiérarchique) :</strong> 1) Directeurs / chefs de service / chefs de poste et tuteurs de PFMP • 2) Équipes de terrain • 3) Direction et enseignants du lycée François Arago • 4) Famille / proches (sobrement, en 1 phrase).</div></li>
+            </ul>
+            <details class="drawer">
+              <summary>✍️ Formule de remerciements sobre &amp; professionnelle (copiable)</summary>
+              <div class="drawer-body">
+                <div class="callout callout-red" style="margin-top:0;">
+                  <span class="callout-title">❌ Pas de langage familier</span>
+                  Évite les tournures comme « merci aux collègues trop cools ». Reste sobre et respectueux.
+                </div>
+                <div class="copy-box">
+                  <div class="copy-box-text">« ${exMerci} »</div>
+                  <div class="copy-box-actions"><button type="button" class="btn btn-copy" data-copy="${esc(exMerci)}">Copier la formule</button></div>
+                </div>
+              </div>
+            </details>
+          `;
+        }
+
+        return `
+          <div class="view-container">
+            <section class="card">${content}</section>
+            ${renderStepFooter(stepId)}
+          </div>
+        `;
+      }
+
+      // --- PARTIE 2 : LES 2 FICHES CIBLÉES (2.1 & 2.2) ---
+      function renderPart2(stepId) {
+        let content = '';
+
+        if (stepId === '2.1') {
+          let cardsHtml = '';
+          FICHES_DEF.forEach(function (f) {
+            let exLi = '';
+            f.examples.forEach(function (e) { exLi += '<li style="margin-bottom:4px;">' + e + '</li>'; });
+            cardsHtml += `
+              <div class="comp-card" style="border-color:var(--accent-border);">
+                <div style="margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <div>
+                    <span class="comp-code-pill">FICHE ${f.num}</span>
+                    <strong style="color:var(--primary);">${f.title}</strong>
+                  </div>
+                  <span class="volume-badge" style="font-size:11.5px;">${f.shortCode}</span>
+                </div>
+                <p style="font-size:12.8px; color:var(--text-muted); margin-bottom:7px;"><strong>${f.pilier}</strong><br>${f.pont}</p>
+                <ul style="margin:0; padding-left:18px; font-size:13.8px;">${exLi}</ul>
+              </div>
+            `;
+          });
+
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 2 • Architecture du dossier (2.1)</span>
+                <h1 class="card-title">Les 2 missions ciblées en Première (Bases SSIAP 1)</h1>
+              </div>
+              <span class="volume-badge">2 fiches obligatoires</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> En Terminale, l'examen comporte 5 fiches (« 4 + 1 »). En Première, tu acquiers toute la rigueur méthodologique sur <strong>2 missions techniques majeures du SSIAP 1</strong> qui couvrent déjà les 2 activités obligatoires du Bloc 1 de Terminale (<strong>A2.3</strong> et <strong>A2.2</strong>).</div>
+            ${cardsHtml}
+            <div class="callout callout-green" style="margin-top:12px;">
+              <span class="callout-title">✅ Origine des situations</span>
+              Tes 2 fiches s'appuient prioritairement sur ta <strong>PFMP de Sécurité Incendie de Première</strong> (service SSIAP en ERP/IGH ou CIS/SDIS, y compris exercices ou manœuvres encadrées).
+            </div>
+          `;
+        } else {
+          const v = validatePlan();
+          let bannerHtml = '';
+          if (v.isValid) {
+            bannerHtml = `
+              <div style="font-weight:800; font-size:15px;">✅ Ton plan des 2 fiches est prêt !</div>
+              <div style="font-size:13.5px; margin-top:3px;">${v.datesOk ? 'Tes structures, dates/lieux et situations sont renseignés : tes cartouches et trames sont pré-remplis automatiquement.' : 'Tes 2 situations sont définies. Ajoute la date et le lieu précis pour pré-remplir tes cartouches.'}</div>
+            `;
+          } else {
+            let li = '';
+            v.issues.forEach(function (iss) { li += '<li>' + iss + '</li>'; });
+            bannerHtml = `
+              <div style="font-weight:800; font-size:14.5px;">⏳ Complète ton plan des 2 fiches avant de rédiger</div>
+              <ul style="margin:5px 0 0; padding-left:18px; font-size:13.5px;">${li}</ul>
+            `;
+          }
+
+          let rowsHtml = '';
+          FICHES_DEF.forEach(function (f, i) {
+            const row = state.plan[i] || { structure: '', dateLieu: '', situation: '' };
+            rowsHtml += `
+              <div class="plan-row">
+                <div class="plan-row-head">
+                  <span class="plan-fiche-label">FICHE ${f.num} — ${f.title}</span>
+                  <span class="plan-bloc-tag">${f.shortCode}</span>
+                </div>
+                <div class="plan-inputs-grid" style="margin-top:0;">
+                  <input type="text" class="form-input" data-plan-idx="${i}" data-plan-field="structure" value="${esc(row.structure)}" placeholder="Structure PFMP (ex : Service SSIAP ERP / CIS…)">
+                  <input type="text" class="form-input" data-plan-idx="${i}" data-plan-field="dateLieu" value="${esc(row.dateLieu)}" placeholder="Date &amp; lieu précis (ex : 16 mars 2027 — Niv. -1)">
+                </div>
+                <div style="margin-top:8px;">
+                  <input type="text" class="form-input" data-plan-idx="${i}" data-plan-field="situation" value="${esc(row.situation)}" placeholder="Titre court de la situation vécue (ex : ${i === 0 ? 'Vérification mensuelle extincteurs/RIA ou inventaire FPT' : 'Levée de doute alarme restreinte ZD 04'})">
+                </div>
+              </div>
+            `;
+          });
+
+          const acLabels = [
+            "Mes 2 fiches couvrent exactement les 2 missions ciblées : Moyens de secours (Fiche 01) et Exploitation SSI / Levée de doute (Fiche 02).",
+            "Chaque situation a réellement été vécue en PFMP (ou exercice/manœuvre encadrée en PFMP) et je suis capable de l'expliquer clairement à l'oral.",
+            "Les deux situations respectent strictement le cadre légal et sécuritaire d'un élève stagiaire de Première (binôme, zéro manipulation autonome du SSI, aucune signature seule du registre)."
+          ];
+          let acHtml = '';
+          acLabels.forEach(function (lbl, idx) {
+            acHtml += `
+              <label class="autocontrol-item">
+                <input type="checkbox" data-ac-idx="${idx}" ${state.autoCheck22[idx] ? 'checked' : ''}>
+                <span>${lbl}</span>
+              </label>
+            `;
+          });
+
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 2 • Outil interactif (2.2)</span>
+                <h1 class="card-title">Mon plan de préparation des 2 fiches</h1>
+              </div>
+              <span class="volume-badge">Sauvegarde auto</span>
+            </div>
+
+            <div class="validator-banner ${v.isValid ? 'valid' : 'warn'}" aria-live="polite">
+              ${bannerHtml}
+              <div class="activity-meter">
+                <span class="act-chip ${v.f1Ok ? 'covered' : ''}">${v.f1Ok ? '✓ ' : ''}F01 · Moyens de secours (A2.3C6)</span>
+                <span class="act-chip ${v.f2Ok ? 'covered' : ''}">${v.f2Ok ? '✓ ' : ''}F02 · Exploitation SSI (A2.2C1-C3)</span>
+                <span class="act-chip ${v.datesOk ? 'covered' : ''}">${v.datesOk ? '✓ ' : ''}Dates &amp; lieux</span>
+              </div>
+            </div>
+
+            ${rowsHtml}
+
+            <div class="autocontrol-box">
+              <div style="font-weight:800; font-size:13.5px; color:var(--primary); margin-bottom:8px;">Auto-contrôle obligatoire avant de passer à la Partie 3 :</div>
+              ${acHtml}
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+              <button type="button" class="btn btn-copy" id="btn-copy-all-headers">📋 Copier les 2 cartouches</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-print-plan">🖨️ Imprimer mon plan</button>
+              <button type="button" class="btn btn-primary btn-sm" data-jump-step="3.0">Passer à la rédaction →</button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="view-container">
+            <section class="card">${content}</section>
+            ${renderStepFooter(stepId)}
+          </div>
+        `;
+      }
+
+      // --- PARTIE 3 : RÉDIGER UNE FICHE PAS À PAS (3.0 à 3.6) ---
+      function renderPart3(stepId) {
+        const fIdx = state.activeFiche;
+        const fDef = FICHES_DEF[fIdx];
+        const fData = state.plan[fIdx] || {};
+        let content = '';
+
+        if (stepId === '3.0') {
+          const lieuLine = (fData.structure || '[Nom de la structure]') + ' — ' + (fData.dateLieu || '[Date de la situation — Lieu précis]');
+          const cartoucheText = fDef.bannerTitle +
+            '\nActivité professionnelle : ' + fDef.activite +
+            '\nCompétences visées : ' + fDef.competence +
+            '\nLien référentiel BPMS : ' + fDef.pont +
+            '\nPFMP / Date & Lieu : ' + lieuLine;
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 3 • Identification officielle (3.0)</span>
+                <h1 class="card-title">Cartouche d'en-tête — FICHE ${fDef.num}</h1>
+              </div>
+              <span class="volume-badge">1,5 à 2 pages max / fiche</span>
+            </div>
+            <div class="goal-box"><strong>Règle d'or :</strong> Dans ta trame Word, les trois premières lignes du cartouche sont déjà pré-remplies (ne les supprime pas). Complète uniquement la ligne <strong>« PFMP / Date &amp; Lieu »</strong> avec précision.</div>
+            <div class="copy-box" style="background:var(--accent-soft); border-color:var(--accent);">
+              <div class="copy-box-text"><strong>${esc(fDef.bannerTitle)}</strong>
+<strong>Activité professionnelle :</strong> ${esc(fDef.activite)}
+<strong>Compétences visées :</strong> ${esc(fDef.competence)}
+<strong>Lien référentiel BPMS :</strong> ${esc(fDef.pont)}
+<strong>PFMP / Date &amp; Lieu :</strong> ${esc(lieuLine)}</div>
+              <div class="copy-box-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-copy="${esc(cartoucheText)}" data-copy-label="Cartouche Fiche ${fDef.num} copié !">📋 Copier ce cartouche</button>
+              </div>
+            </div>
+          `;
+        } else if (stepId === '3.1') {
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 3 • Rubrique 1 (3.1)</span>
+                <h1 class="card-title">Présentation de la structure</h1>
+              </div>
+              <span class="volume-badge">6 à 10 lignes</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Ne raconte pas l'histoire du bâtiment ou de la caserne. En 3 blocs structurés, montre <strong>QUI</strong> est la structure, <strong>QUELLES</strong> sont ses missions et avec <strong>QUELS MOYENS</strong> elle travaille.</div>
+            <ul class="method-list">
+              <li class="method-item"><span class="method-badge">1</span><div class="method-content"><strong>Identité &amp; Statut (2-3 lignes) :</strong> Nom, localisation, statut (service interne SSIAP ou société prestataire sur ERP — précise la catégorie et le type M, L, U, N… — ou IGH ; ou CIS rattaché à un SDIS).</div></li>
+              <li class="method-item"><span class="method-badge">2</span><div class="method-content"><strong>Missions principales (2-3 lignes) :</strong> Cite 3 à 4 missions clés avec des verbes précis (<em>prévenir, sensibiliser, entretenir les moyens de secours, alerter, évacuer, lutter contre l'incendie, assister les victimes</em>).</div></li>
+              <li class="method-item"><span class="method-badge">3</span><div class="method-content"><strong>Moyens humains &amp; matériels (3-4 lignes) :</strong> Sépare toujours les <strong>moyens humains</strong> (SSIAP 3, SSIAP 2, SSIAP 1 par vacation ; ou SPP/SPV, chefs d'agrès et gardes en CIS) et les <strong>moyens matériels/techniques</strong> (PC sécurité, SSI cat. A — ECS/CMSI, extincteurs, RIA, colonnes sèches, désenfumage, BAES, radios, registre ; ou engins FPT/VSAV/EPA, ARI et EPI).</div></li>
+            </ul>
+            <details class="drawer">
+              <summary>🏢 Modèle A : Structure Privée (Service SSIAP en ERP / IGH)</summary>
+              <div class="drawer-body">
+                <p><strong>Identité :</strong> Le service de sécurité incendie du centre commercial [Nom], implanté à [Ville], est assuré par une société prestataire sur un ERP de 1re catégorie, type M (magasins de vente) avec activités secondaires de type N (restauration), soumis au règlement de sécurité incendie.</p>
+                <p><strong>Missions :</strong> Conformément à l'arrêté SSIAP, il assure la prévention des incendies, l'entretien élémentaire des moyens de secours, la sensibilisation des employés, l'alerte et l'accueil des secours publics, l'évacuation, l'intervention précoce et l'assistance à personne.</p>
+                <p style="margin-bottom:0;"><strong>Moyens :</strong> L'équipe mobilise un chef de service (SSIAP 3), 2 chefs d'équipe (SSIAP 2) et 10 agents (SSIAP 1) par vacations. Le site dispose d'un PC Sécurité avec SSI de catégorie A (ECS/CMSI), de 18 RIA, de plus de 140 extincteurs, de colonnes sèches, du désenfumage, de BAES, de radios numériques et du registre de sécurité.</p>
+              </div>
+            </details>
+            <details class="drawer">
+              <summary>🚒 Modèle B : Structure Publique (CIS — SDIS)</summary>
+              <div class="drawer-body">
+                <p><strong>Identité :</strong> Le Centre d'Incendie et de Secours (CIS) de [Ville], rattaché au Service Départemental d'Incendie et de Secours (SDIS), est un établissement public chargé de la sécurité civile sur un secteur de [X] communes et environ [X] habitants.</p>
+                <p><strong>Missions :</strong> Il assure principalement le secours d'urgence aux personnes (SUAP), la lutte contre les incendies, la protection des biens et de l'environnement ainsi que le maintien en condition opérationnelle des personnels et des matériels.</p>
+                <p style="margin-bottom:0;"><strong>Moyens :</strong> Pour garantir la réponse 24h/24, le centre s'appuie sur [X] SPP et [X] SPV organisés en gardes quotidiennes sous l'autorité d'un chef de centre et de chefs d'agrès. Son parc comprend notamment 2 VSAV, 1 FPT, 1 EPA et 1 VTU, dotés d'EPI (tenues de feu, ARI), de matériels d'extinction et de radios ANTARES.</p>
+              </div>
+            </details>
+            <details class="drawer">
+              <summary>⚠️ Pièges à éviter dans la Rubrique 1</summary>
+              <div class="drawer-body">
+                <p>❌ Ne fais pas un exposé historique sur le centre commercial ou la caserne : seules les données utiles à la sécurité incendie comptent.</p>
+                <p>❌ N'oublie jamais les moyens : citer les missions sans préciser les effectifs (SSIAP 1/2/3 ou SPP/SPV) et le matériel rend la rubrique incomplète.</p>
+                <p style="margin-bottom:0;">✅ Si tes 2 fiches ont lieu dans la même structure, garde la trame en 3 blocs en mettant l'accent sur les équipements contrôlés (F01) ou le PC Sécurité / SSI (F02).</p>
+              </div>
+            </details>
+          `;
+        } else if (stepId === '3.2') {
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 3 • Rubrique 2 (3.2)</span>
+                <h1 class="card-title">Description du contexte (Q.Q.O.Q.C.)</h1>
+              </div>
+              <span class="volume-badge">5 à 7 lignes</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Planter le décor exact de l'activité pour que le lecteur visualise immédiatement la scène.</div>
+            <div class="qqoqc-grid">
+              <div class="qqoqc-card"><div class="qqoqc-title">1. Quand ?</div>Date, jour et horaire précis (ex : jeudi 18 mars 2027 à 08h30).</div>
+              <div class="qqoqc-card"><div class="qqoqc-title">2. Où ?</div>Lieu / zone précise (niveau -1 réserves, galerie Nord, PC Sécurité, remise engins du CIS).</div>
+              <div class="qqoqc-card"><div class="qqoqc-title">3. Quoi ?</div>Mission ou déclencheur (vérification mensuelle extincteurs/RIA/BAES, inventaire matinal FPT en F01 ; alarme feu restreinte ZD 04 ou exercice SSI en F02).</div>
+              <div class="qqoqc-card"><div class="qqoqc-title">4. Qui ?</div>Dispositif présent (SSIAP 2, tuteur SSIAP 1, chef d'agrès), public estimé, personnel, prestataires.</div>
+              <div class="qqoqc-card" style="grid-column: 1 / -1;"><div class="qqoqc-title">5. Conditions &amp; Risques identifiés</div>Indisponibilité potentielle d'un moyen de secours, forte affluence, travaux poussiéreux ou par points chauds, risque de départ de feu ou d'évacuation intempestive.</div>
+            </div>
+            <details class="drawer">
+              <summary>⚖️ Comparatif : ❌ Contre-exemple vs ✅ Exemple réussi (Fiche 01)</summary>
+              <div class="drawer-body">
+                <div class="compare-grid">
+                  <div class="compare-card compare-bad">
+                    <div class="compare-head">❌ Trop court et trop flou</div>
+                    « Un matin pendant mon stage en centre commercial, on a fait le tour du bâtiment avec mon tuteur pour regarder si les extincteurs et les sorties fonctionnaient bien. »
+                  </div>
+                  <div class="compare-card compare-good">
+                    <div class="compare-head">✅ Précis et professionnel</div>
+                    « Le jeudi 18 mars 2027 à 08h30, avant l'ouverture au public du centre commercial [Nom] (ERP de 1re catégorie, type M), j'ai accompagné mon tuteur SSIAP 1 lors de la tournée mensuelle de vérification élémentaire des moyens de secours du niveau 0 et des réserves Nord. L'équipe de garde comprenait un SSIAP 2 au PC Sécurité et deux SSIAP 1 en patrouille. L'enjeu était de détecter toute défaillance matérielle (extincteur dépressurisé, BAES éteint, RIA masqué) susceptible de compromettre une intervention précoce en cas de départ de feu. »
+                  </div>
+                </div>
+              </div>
+            </details>
+          `;
+        } else if (stepId === '3.3') {
+          const fS = "En tant qu'élève stagiaire de Première BPMS, j'évoluais en binôme sous l'autorité directe et le contrôle permanent de mon tuteur, agent SSIAP 1 titulaire. N'étant pas habilité à signer seul le registre de sécurité ni à manipuler le SSI...";
+          const fP = "J'étais positionné en binôme avec mon tuteur en patrouille au niveau 0, équipé d'une radio en écoute, et je me maintenais en retrait sécurisé à deux mètres lors de l'ouverture des portes techniques...";
+          const fR = "Sous le contrôle visuel de mon tuteur, j'ai contrôlé l'accessibilité, le plombage, le manomètre et la date de vérification de 28 extincteurs, repéré deux anomalies et préparé la fiche de suivi avant sa validation officielle.";
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 3 • Rubrique 3 (3.3)</span>
+                <h1 class="card-title">Ma place et mon rôle (Méthode S.P.R.)</h1>
+              </div>
+              <span class="volume-badge">5 à 8 lignes</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Prouver que tu respectes tes <strong>limites réglementaires et de sécurité de Première</strong> tout en montrant un rôle actif et concret.</div>
+            <ul class="method-list">
+              <li class="method-item"><span class="method-badge">S</span><div class="method-content"><strong>1. Statut :</strong> Élève stagiaire de Première BPMS sous la responsabilité permanente du tuteur (SSIAP 1/2 ou chef d'agrès). Rappelle tes limites : pas de poste autonome, jamais seul face à un feu réel ou local enfumé, aucune manipulation/réarmement autonome du SSI (F02), aucune signature seule du registre (F01).</div></li>
+              <li class="method-item"><span class="method-badge">P</span><div class="method-content"><strong>2. Positionnement :</strong> En binôme avec le tuteur sur la tournée de contrôle (F01) ou la levée de doute (F02), en léger retrait sécurisé devant une porte coupe-feu, ou auprès du conducteur devant le FPT en CIS.</div></li>
+              <li class="method-item"><span class="method-badge">R</span><div class="method-content"><strong>3. Rôle concret :</strong> Distingue ce que tu as <strong>EXÉCUTÉ sous contrôle</strong> (contrôle visuel extincteurs/RIA/BAES avec fiche, repérage ZD sur plan, notes main courante), <strong>ASSISTÉ</strong> (balisage/étiquetage matériel défectueux, port extincteur en appui sécurisé) et <strong>OBSERVÉ</strong> (signature officielle du registre, acquittement/réarmement du SSI par le SSIAP 2).</div></li>
+            </ul>
+            <details class="drawer">
+              <summary>✍️ Formulations professionnelles copiables (S / P / R)</summary>
+              <div class="drawer-body">
+                <div class="copy-box"><div class="copy-box-text"><strong>Statut :</strong> « ${fS} »</div><div class="copy-box-actions"><button type="button" class="btn btn-copy" data-copy="${esc(fS)}">Copier</button></div></div>
+                <div class="copy-box"><div class="copy-box-text"><strong>Positionnement :</strong> « ${fP} »</div><div class="copy-box-actions"><button type="button" class="btn btn-copy" data-copy="${esc(fP)}">Copier</button></div></div>
+                <div class="copy-box"><div class="copy-box-text"><strong>Rôle concret :</strong> « ${fR} »</div><div class="copy-box-actions"><button type="button" class="btn btn-copy" data-copy="${esc(fR)}">Copier</button></div></div>
+              </div>
+            </details>
+            <details class="drawer">
+              <summary>⚖️ Comparatif : ❌ Hors-cadre / passif vs ✅ Posture juste de Première</summary>
+              <div class="drawer-body">
+                <div class="compare-grid">
+                  <div class="compare-card compare-bad">
+                    <div class="compare-head">❌ À éviter absolument</div>
+                    <p style="margin-bottom:6px;"><strong>Hors-cadre :</strong> « Je suis entré seul dans la réserve enfumée, j'ai réarmé la centrale SSI tout seul et j'ai signé le registre de sécurité. » → Sanction immédiate !</p>
+                    <p style="margin:0;"><strong>Trop passif :</strong> « Je suis resté assis au PC sécurité à regarder mon tuteur. » → Aucune compétence prouvée.</p>
+                  </div>
+                  <div class="compare-card compare-good">
+                    <div class="compare-head">✅ Posture juste (Actif ET dans le cadre)</div>
+                    « Placé sous la supervision permanente de mon tuteur (SSIAP 1), j'occupais une place d'appui en binôme lors de la vérification mensuelle des moyens de secours. N'étant pas habilité à signer seul le registre de sécurité, je ne validais pas officiellement le contrôle. En revanche, sous son regard attentif, j'ai vérifié l'accessibilité, le plombage, le manomètre et l'étiquette de 30 extincteurs et 6 RIA, contrôlé les BAES et consigné les anomalies sur la fiche de suivi. »
+                  </div>
+                </div>
+              </div>
+            </details>
+          `;
+        } else if (stepId === '3.4') {
+          const pTab = state.paraTab || 0;
+          const paraData = [
+            {
+              short: '1. AVANT',
+              sub: 'Prise de poste',
+              title: 'Paragraphe 1 — AVANT : Prise de poste & Préparation',
+              theme: "Prise de vacation / garde, consignes, alerte ou préparation du matériel.",
+              f01: "Récupération de la fiche de contrôle et du plan d'implantation des moyens de secours (ou fiche d'inventaire FPT en CIS), port des EPI adaptés (chaussures de sécurité, gants), rappel des critères de vérification.",
+              f02: "Signal sonore/visuel sur l'ECS au PC Sécurité (ou appel radio du SSIAP 2), lecture de la zone de détection (ZD) sur le plan, engagement de la temporisation, prise du passe, lampe, radio et extincteur d'appui.",
+              starter: fIdx === 0
+                ? "Dans un premier temps, à 08h30, j'ai récupéré la fiche de vérification mensuelle et le plan d'implantation des moyens de secours au PC Sécurité, puis enfilé mes EPI..."
+                : "Dans un premier temps, à 15h40, le chef d'équipe SSIAP 2 nous a transmis par radio une alarme feu restreinte en zone ZD 04...",
+              connectors: ['Dans un premier temps,', "Tout d'abord,", 'À la prise de vacation / garde (à XXhXX),', "Dès le déclenchement de l'alarme,", 'Préalablement au contrôle,']
+            },
+            {
+              short: '2. PENDANT (1)',
+              sub: 'Action technique',
+              title: 'Paragraphe 2 — PENDANT (1) : Action technique & Savoir-faire',
+              theme: 'Mise en œuvre méthodique des gestes professionnels et règles de sécurité.',
+              f01: "Contrôle méthodique équipement par équipement : extincteurs (visibilité, accessibilité, goupille plombée, manomètre en zone verte, étiquette annuelle), RIA (vanne, tuyau, lance), voyants des BAES, DM ou tuyaux/lances du FPT en CIS.",
+              f02: "Déplacement rapide sans courir vers la zone, gestes de sécurité devant la porte coupe-feu (observation fumée, test chaleur avec le dos de la main, ouverture prudente en appui sécurisé), reconnaissance visuelle et olfactive.",
+              starter: fIdx === 0
+                ? "Ensuite, secteur par secteur, j'ai contrôlé chaque extincteur (accessibilité, goupille plombée, aiguille en zone verte, date annuelle) ainsi que les RIA et les voyants des BAES..."
+                : "Ensuite, arrivés devant la porte coupe-feu à 15h41, j'ai saisi l'extincteur en appui sécurisé pendant que mon tuteur testait sa température avec le dos de la main...",
+              connectors: ['Ensuite,', 'Puis,', 'Arrivés sur la zone de détection,', 'Par la suite,', 'Vers XXhXX,', 'Parallèlement,', 'Simultanément,']
+            },
+            {
+              short: '3. PENDANT (2)',
+              sub: 'Com & Aléa',
+              title: 'Paragraphe 3 — PENDANT (2) : Communication, Coordination & Aléa',
+              theme: 'Liaison radio / hiérarchie et traitement d’un imprévu concret.',
+              f01: "Détection d'une anomalie technique (extincteur dépressurisé ou déplacé, BAES éteint, joint de demi-raccord fissuré), signalement immédiat au tuteur, balisage/étiquetage et remplacement ou demande de maintenance.",
+              f02: "Identification de la cause (poussières de travaux sans consignation, DM percuté, surchauffe) et transmission d'un compte rendu radio clair et concis au PC Sécurité (ou procédure d'alerte 18/112 si sinistre confirmé).",
+              starter: fIdx === 0
+                ? "Face à un extincteur présentant une aiguille en zone rouge, j'ai immédiatement signalé l'anomalie à mon tuteur afin de le baliser et de procéder à son remplacement..."
+                : "Face à la présence d'un nuage de poussière provoqué par un perçage sans déclaration préalable, mon tuteur a aussitôt passé un compte rendu radio concis au PC...",
+              connectors: ['Soudainement,', 'Face à cette anomalie,', 'Immédiatement,', "Afin d'éviter toute indisponibilité / évacuation intempestive,", 'En réaction, nous avons']
+            },
+            {
+              short: '4. APRÈS',
+              sub: 'Clôture & RETEX',
+              title: 'Paragraphe 4 — APRÈS : Clôture, Traçabilité & Débriefing',
+              theme: 'Remise en état, traçabilité écrite et RETEX.',
+              f01: "Fin de tournée, rangement du matériel, participation à la saisie de la fiche de vérification / registre de sécurité (ou carnet d'engin) et retour d'expérience avec le tuteur.",
+              f02: "Ventilation/sécurisation de la zone, observation de la remise en veille du SSI par le SSIAP 2, consignation horodatée sur la main courante et débriefing sur le délai et le message radio.",
+              starter: fIdx === 0
+                ? "Enfin, à l'issue de la tournée de contrôle, j'ai assisté mon tuteur pour renseigner la fiche de suivi avant sa validation sur le registre de sécurité, suivi d'un débriefing..."
+                : "Enfin, à 15h47, après ventilation du couloir, le SSIAP 2 a remis le SSI en veille. De retour au PC, j'ai assisté mon tuteur pour renseigner la main courante...",
+              connectors: ['Enfin,', "Pour conclure l'activité,", 'Une fois la zone sécurisée / ventilée,', "À l'issue de la tournée de contrôle,", 'De retour au PC Sécurité,']
+            }
+          ];
+
+          const curP = paraData[pTab];
+          let tabsHtml = '';
+          paraData.forEach(function (pd, i) {
+            tabsHtml += `<button type="button" class="para-tab ${i === pTab ? 'active' : ''}" data-para-tab="${i}">${pd.short}<span>${pd.sub}</span></button>`;
+          });
+          let localChips = '';
+          curP.connectors.forEach(function (w) {
+            localChips += `<button type="button" class="word-chip" data-copy="${esc(w)}" data-copy-label="« ${esc(w)} » copié !">${esc(w)}</button>`;
+          });
+
+          const allToolbox = [
+            { title: 'Connecteurs de DÉBUT (§ 1)', words: ['Dans un premier temps,', "Tout d'abord,", 'À la prise de vacation / garde (à XXhXX),', "Dès le déclenchement de l'alarme,", 'Préalablement au contrôle,'] },
+            { title: 'Connecteurs de SUITE (§ 2 & § 3)', words: ['Ensuite,', 'Puis,', 'Arrivés sur la zone de détection,', 'Par la suite,', 'Vers XXhXX,', 'Parallèlement,', 'Simultanément,'] },
+            { title: 'Connecteurs de RÉACTION (Aléa)', words: ['Soudainement,', 'Face à cette anomalie,', 'Immédiatement,', "Afin d'éviter toute indisponibilité / évacuation intempestive,", 'En réaction, nous avons'] },
+            { title: 'Connecteurs de FIN (§ 4)', words: ['Enfin,', "Pour conclure l'activité,", 'Une fois la zone sécurisée / ventilée,', "À l'issue de la tournée de contrôle,", 'De retour au PC Sécurité,'] },
+            { title: "Verbes d'action & Savoir-faire (SSIAP / CIS / SSI)", words: ['Contrôler', 'Vérifier', 'Maintenir en condition opérationnelle', 'Identifier la classe de feu', 'Signaler une anomalie', 'Baliser / Étiqueter', 'Remplacer / Reconditionner', 'Interpréter (une alarme SSI)', 'Localiser (sur plan / ZD)', 'Effectuer une levée de doute', 'Tester (chaleur porte)', 'Transmettre / Rendre compte (radio)', 'Alerter (18/112)', 'Consigner (main courante / registre / carnet)', 'Débriefer (RETEX)'] }
+          ];
+          let tbHtml = '';
+          allToolbox.forEach(function (g) {
+            let ch = '';
+            g.words.forEach(function (w) {
+              ch += `<button type="button" class="word-chip" data-copy="${esc(w)}" data-copy-label="« ${esc(w)} » copié !">${esc(w)}</button>`;
+            });
+            tbHtml += `<div class="chip-group"><div class="chip-group-title">${g.title}</div><div class="chip-list">${ch}</div></div>`;
+          });
+
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 3 • Rubrique 4 — Cœur de la fiche (3.4)</span>
+                <h1 class="card-title">Déroulement de l'activité (4 paragraphes)</h1>
+              </div>
+              <span class="volume-badge">Chronologique</span>
+            </div>
+            <div class="goal-box"><strong>3 règles non négociables :</strong> (1) <strong>Ordre chronologique strict</strong> • (2) <strong>4 vrais paragraphes construits</strong> (jamais une liste sèche de tirets) • (3) <strong>Vocabulaire technique incendie</strong> montrant comment et pourquoi chaque geste est fait.</div>
+
+            <div class="para-tabs" role="tablist">${tabsHtml}</div>
+            <div class="para-panel">
+              <h3 style="font-size:15.5px; color:var(--primary); margin-bottom:4px;">${curP.title}</h3>
+              <p style="font-size:13.2px; color:var(--text-muted); margin-bottom:10px;"><em>${curP.theme}</em></p>
+              <ul class="method-list" style="margin-bottom:11px;">
+                <li class="method-item" ${fIdx === 0 ? 'style="border-color:var(--accent); background:var(--accent-soft);"' : ''}>
+                  <span class="method-badge">F01</span>
+                  <div class="method-content"><strong>Moyens de secours :</strong> ${curP.f01}</div>
+                </li>
+                <li class="method-item" ${fIdx === 1 ? 'style="border-color:var(--accent); background:var(--accent-soft);"' : ''}>
+                  <span class="method-badge brick">F02</span>
+                  <div class="method-content"><strong>SSI &amp; Levée de doute :</strong> ${curP.f02}</div>
+                </li>
+              </ul>
+              <div class="copy-box" style="margin-bottom:11px;">
+                <div class="copy-box-text"><strong>Exemple de début pour la Fiche ${fDef.num} :</strong><br>« ${curP.starter} »</div>
+                <div class="copy-box-actions"><button type="button" class="btn btn-copy" data-copy="${esc(curP.starter)}">Copier l'amorce</button></div>
+              </div>
+              <div>
+                <div class="chip-group-title">Connecteurs utiles (clique pour copier) :</div>
+                <div class="chip-list">${localChips}</div>
+              </div>
+            </div>
+
+            <details class="drawer">
+              <summary>✨ La formule magique d'une phrase qui prouve un savoir-faire</summary>
+              <div class="drawer-body">
+                <p style="font-weight:700; color:var(--primary); margin-bottom:10px;">[Connecteur chronologique] + [Verbe d'action professionnel] + [Outil / Procédure / Règle de sécurité] + [Objectif sécurité]</p>
+                <div class="compare-grid">
+                  <div class="compare-card compare-bad"><div class="compare-head">❌ Phrase pauvre</div>« On a vérifié les extincteurs dans les couloirs et on a vu qu'un ne marchait plus. »</div>
+                  <div class="compare-card compare-good"><div class="compare-head">✅ Phrase professionnelle</div>« Ensuite, lors de la ronde mensuelle au niveau -1, j'ai contrôlé méthodiquement l'accessibilité, la goupille plombée, l'aiguille du manomètre en zone verte et la date de vérification annuelle de chaque extincteur, afin de garantir leur disponibilité opérationnelle immédiate en cas de départ de feu. »</div>
+                </div>
+              </div>
+            </details>
+
+            <details class="drawer">
+              <summary>🧰 Boîte à outils interactive : tous les connecteurs &amp; verbes Incendie</summary>
+              <div class="drawer-body">
+                <p style="font-size:13.2px; color:var(--text-muted); margin-bottom:10px;">Clique sur une pastille pour la copier instantanément :</p>
+                ${tbHtml}
+              </div>
+            </details>
+          `;
+        } else if (stepId === '3.5') {
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 3 • Rubrique 5 (3.5)</span>
+                <h1 class="card-title">Les résultats et l'analyse des incidents</h1>
+              </div>
+              <span class="volume-badge">2 × 3–4 lignes</span>
+            </div>
+            <div class="callout callout-red" style="margin-top:0;">
+              <span class="callout-title">❌ Ne réponds jamais « Tout s'est bien passé, aucun incident » !</span>
+              Un professionnel évalue toujours ses résultats avec des indicateurs concrets et analyse la moindre anomalie.
+            </div>
+            <ul class="method-list">
+              <li class="method-item">
+                <span class="method-badge">§1</span>
+                <div class="method-content">
+                  <strong>Résultats (3 à 4 lignes) :</strong> Donne des indicateurs concrets :<br>
+                  • <strong>F01 :</strong> nombre exact d'extincteurs, RIA, BAES ou matériels du FPT contrôlés et taux de conformité ;<br>
+                  • <strong>F02 :</strong> délai de levée de doute inférieur à la temporisation, évacuation intempestive évitée (ou alerte 18/112 transmise à temps) et SSI remis en veille.
+                </div>
+              </li>
+              <li class="method-item">
+                <span class="method-badge brick">§2</span>
+                <div class="method-content">
+                  <strong>Analyse d'un incident ou aléa (3 à 4 lignes — en 3 temps) :</strong><br>
+                  <strong>(1) Fait/anomalie</strong> (extincteur dépressurisé/masqué, BAES en défaut, joint de raccord abîmé en F01 ; poussières de travaux sans permis de feu ou DM percuté par erreur en F02) → <strong>(2) Cause et risque incendie</strong> → <strong>(3) Mesure corrective et préventive prise.</strong>
+                </div>
+              </li>
+            </ul>
+          `;
+        } else {
+          const dynamicStarter = "Cette activité m'a permis de développer mes compétences en " + fDef.amorceComp + ", notamment en apprenant à [savoir-faire 1] et à [savoir-faire 2].";
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 3 • Rubrique 6 (3.6)</span>
+                <h1 class="card-title">Difficultés rencontrées et compétence acquise</h1>
+              </div>
+              <span class="volume-badge">2 × 3–4 lignes</span>
+            </div>
+            <div class="goal-box"><strong>Objectif :</strong> Montrer ta lucidité (auto-analyse) et relier explicitement ton expérience aux bases du SSIAP 1.</div>
+            <ul class="method-list">
+              <li class="method-item">
+                <span class="method-badge">§1</span>
+                <div class="method-content">
+                  <strong>Difficulté rencontrée (3 à 4 lignes) :</strong> Identifie une vraie difficulté vécue (<em>appliquer tous les points de contrôle sans oubli, reconnaître chaque agent extincteur et sa classe de feu en F01 ; gérer la pression du compte à rebours de la temporisation, localiser instantanément la zone ZD sur le plan en F02</em>) et explique <strong>comment tu l'as surmontée</strong>.
+                </div>
+              </li>
+              <li class="method-item">
+                <span class="method-badge green">§2</span>
+                <div class="method-content">
+                  <strong>Compétence acquise (3 à 4 lignes) :</strong> Reprends l'amorce officielle de la trame en lien direct avec la compétence de la fiche.
+                </div>
+              </li>
+            </ul>
+            <div class="copy-box" style="background:var(--green-bg); border-color:var(--green-border);">
+              <div class="copy-box-text"><strong>Amorce pré-remplie pour la Fiche ${fDef.num} :</strong><br>« ${esc(dynamicStarter)} »</div>
+              <div class="copy-box-actions">
+                <button type="button" class="btn btn-copy" data-copy="${esc(dynamicStarter)}" data-copy-label="Amorce de compétence copiée !">📋 Copier cette amorce</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="view-container">
+            ${renderFicheContextBar(stepId)}
+            <section class="card">${content}</section>
+            ${renderStepFooter(stepId)}
+          </div>
+        `;
+      }
+
+      // --- PARTIE 4 : MODÈLES COMMENTÉS (4.1 & 4.2) ---
+      function renderPart4(stepId) {
+        let content = '';
+
+        if (stepId === '4.1') {
+          let accHtml = '';
+          MODEL_SECTIONS.forEach(function (sec) {
+            const isOpen = state.openModelSection === sec.id;
+            let pHtml = '';
+            sec.paragraphs.forEach(function (p) { pHtml += '<p>' + p + '</p>'; });
+            accHtml += `
+              <div class="model-item ${isOpen ? 'open' : ''}">
+                <button type="button" class="model-trigger" data-model-sec="${sec.id}" aria-expanded="${isOpen ? 'true' : 'false'}">
+                  <span>${sec.title}</span>
+                  <span>${isOpen ? '▴' : '▾'}</span>
+                </button>
+                <div class="model-body">
+                  <div class="model-text">${pHtml}</div>
+                  <div class="model-why">
+                    <span class="model-why-title">✅ Pourquoi c'est réussi ?</span>
+                    ${sec.why}
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 4 • Modèle de référence (4.1)</span>
+                <h1 class="card-title">Fiche modèle complète commentée — FICHE 02 (SSIAP / ERP)</h1>
+              </div>
+              <span class="volume-badge">Niveau Première</span>
+            </div>
+            <div class="goal-box"><strong>Mode d'emploi :</strong> Déplie une rubrique à la fois pour comparer ton travail au niveau Première attendu (<strong>ne recopie jamais ce modèle</strong>, utilise-le comme repère de structure et de vocabulaire).</div>
+            ${accHtml}
+          `;
+        } else {
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 4 • Modèle CIS / SDIS (4.2)</span>
+                <h1 class="card-title">Extrait chronologique — FICHE 01 en CIS (Contrôle du FPT)</h1>
+              </div>
+              <span class="volume-badge">4 paragraphes</span>
+            </div>
+            <div class="goal-box"><strong>Mission illustrée :</strong> <strong>Fiche 01 — Vérifier et maintenir en état les moyens de secours (A2.3C6)</strong> lors de la vérification matinale du Fourgon Pompe-Tonne en Centre d'Incendie et de Secours.</div>
+            <ul class="method-list" style="margin-bottom:0;">
+              <li class="method-item"><span class="method-badge">1</span><div class="method-content"><strong>AVANT (Prise de garde &amp; Préparation) :</strong><br>« À 07h35, dès la fin du rassemblement de prise de garde au CIS de [Ville], j'ai rejoint l'équipage du Fourgon Pompe-Tonne (FPT) sous la supervision de mon tuteur, caporal-chef conducteur. Après lecture de la fiche d'inventaire réglementaire, j'ai enfilé mes EPI (chaussures de sécurité, gants de manutention) afin de procéder à la vérification quotidienne du matériel d'extinction. »</div></li>
+              <li class="method-item"><span class="method-badge brick">2</span><div class="method-content"><strong>PENDANT — Action technique (Contrôle méthodique) :</strong><br>« Ensuite, coffre par coffre et dans l'ordre exact de la fiche de contrôle, j'ai assisté mon tuteur dans la vérification des tuyaux (état des demi-raccords DSP, présence des joints, pliage en écheveau), des lances à débit variable (manœuvre fluide du robinet et de la bague de réglage), des extincteurs embarqués et de la division d'alimentation. »</div></li>
+              <li class="method-item"><span class="method-badge brick">3</span><div class="method-content"><strong>PENDANT — Aléa &amp; Compte rendu :</strong><br>« Vers 07h55, lors du contrôle d'un tuyau de 45 mm, j'ai remarqué qu'un joint de demi-raccord était fissuré, ce qui risquait de provoquer une perte de pression en intervention. Immédiatement, j'ai signalé cette anomalie à mon tuteur, qui a confirmé le défaut et avisé le chef d'agrès. Nous avons étiqueté le tuyau pour le placer en zone « matériel à réviser » et installé aussitôt un tuyau conforme de la réserve. »</div></li>
+              <li class="method-item"><span class="method-badge green">4</span><div class="method-content"><strong>APRÈS (Clôture, Traçabilité &amp; RETEX) :</strong><br>« Enfin, à 08h15, une fois les coffres refermés et le test pompe effectué par le conducteur, j'ai observé mon tuteur renseigner le carnet d'engin. Lors du débriefing, il a souligné l'importance de la rigueur de ces vérifications matinales pour la sécurité de l'équipage sur feu. »</div></li>
+            </ul>
+          `;
+        }
+
+        return `
+          <div class="view-container">
+            <section class="card">${content}</section>
+            ${renderStepFooter(stepId)}
+          </div>
+        `;
+      }
+
+      // --- PARTIE 5 : FEU VERT (10 CRITÈRES) & TRAME VIERGE (5.1 & 5.2) ---
+      function buildBlankTemplateText(ficheIdx) {
+        const fDef = FICHES_DEF[ficheIdx];
+        const fData = state.plan[ficheIdx] || {};
+        const lieuLine = (fData.structure || '[Nom de la structure]') + ' — ' + (fData.dateLieu || '[Date de la situation — Lieu précis]');
+        return [
+          fDef.bannerTitle,
+          'Activité professionnelle : ' + fDef.activite,
+          'Compétences visées : ' + fDef.competence,
+          'Lien référentiel BPMS : ' + fDef.pont,
+          'PFMP / Date & Lieu : ' + lieuLine,
+          '',
+          '1. Présentation de la structure (6 à 10 lignes — Méthode en 3 blocs)',
+          '[Identité & statut (ERP catégorie/type ou CIS/SDIS) • Missions principales (3-4 clés) • Moyens humains (SSIAP 3/2/1 ou SPP/SPV) + Moyens matériels/techniques (PC sécurité, SSI cat. A, extincteurs, RIA, BAES, radios, registre ou engins FPT/VSAV/EPA).]',
+          '',
+          '2. Description du contexte (5 à 7 lignes — Méthode Q.Q.O.Q.C.)',
+          '[Quand ? Où ? Quoi ? Qui ? Conditions particulières et risques identifiés.]',
+          '',
+          '3. Ma place et mon rôle (5 à 8 lignes — Méthode S.P.R.)',
+          '[Statut de stagiaire de Première + limites réglementaires/sécurité • Positionnement exact • Rôle concret : exécuté sous contrôle, assisté et observé.]',
+          '',
+          "4. Déroulement de l'activité (4 paragraphes chronologiques)",
+          '[Paragraphe 1 — AVANT : prise de poste/garde ou alerte, consignes, préparation du matériel.]',
+          '[Paragraphe 2 — PENDANT (Action technique) : gestes techniques incendie étape par étape et règles de sécurité.]',
+          "[Paragraphe 3 — PENDANT (Communication, Coordination & Aléa) : traitement d'une anomalie ou d'un imprévu, CR radio au PC / chef d'agrès.]",
+          '[Paragraphe 4 — APRÈS : clôture, remise en conformité / remise en veille observée, traçabilité écrite et débriefing.]',
+          '',
+          "5. Les résultats liés à l'activité et l'analyse des incidents engendrés (2 × 3 à 4 lignes)",
+          '[Paragraphe 1 — Résultats chiffrés ou observables.]',
+          "[Paragraphe 2 — Analyse d'un incident ou aléa : anomalie, cause, risque incendie et mesure corrective/préventive.]",
+          '',
+          '6. Difficultés rencontrées et compétence acquise (2 × 3 à 4 lignes)',
+          '[Paragraphe 1 — Difficulté professionnelle réelle vécue et manière dont je l’ai surmontée.]',
+          "[Paragraphe 2 — Compétence acquise : « Cette activité m'a permis de développer mes compétences en " + fDef.amorceComp + ", notamment en apprenant à... »]"
+        ].join('\n');
+      }
+
+      function renderPart5(stepId) {
+        let content = '';
+
+        if (stepId === '5.1') {
+          let okCount = 0;
+          let reviewCount = 0;
+          CHECKLIST_ITEMS.forEach(function (it) {
+            if (state.checklist[it.id] === 'ok') okCount++;
+            else if (state.checklist[it.id] === 'review') reviewCount++;
+          });
+          const isReady = okCount === CHECKLIST_ITEMS.length;
+
+          let bannerClass = '';
+          let bannerTitle = '🔎 Vérifie ton travail sur les 10 critères (' + okCount + ' / 10 validés)';
+          let bannerSub = "Clique « ✓ OUI » ou « ⚠ À corriger » pour chaque ligne avant d'imprimer ton dossier.";
+          if (isReady) {
+            bannerClass = 'ready';
+            bannerTitle = '🟢 FEU VERT : Ton dossier de Première est prêt pour impression / rendu !';
+            bannerSub = 'Bravo ! Tous les critères (10/10) sont validés.';
+          } else if (reviewCount > 0) {
+            bannerClass = 'has-review';
+            bannerTitle = '⚠️ ' + reviewCount + ' point(s) à corriger avant le rendu (' + okCount + ' / 10 validés)';
+            bannerSub = 'Utilise « Aller corriger → » sur les lignes orange pour revenir directement sur l’étape concernée.';
+          }
+
+          let rows = '';
+          CHECKLIST_ITEMS.forEach(function (it) {
+            const st = state.checklist[it.id] || null;
+            rows += `
+              <div class="check-item ${st === 'ok' ? 'status-ok' : (st === 'review' ? 'status-review' : '')}">
+                <div class="check-info">
+                  <div class="check-cat">${it.id}. ${it.cat}</div>
+                  <p class="check-text">${it.text}</p>
+                </div>
+                <div class="check-controls">
+                  <button type="button" class="check-btn ok ${st === 'ok' ? 'active' : ''}" data-check-id="${it.id}" data-check-val="ok">✓ OUI</button>
+                  <button type="button" class="check-btn review ${st === 'review' ? 'active' : ''}" data-check-id="${it.id}" data-check-val="review">⚠ À corriger</button>
+                  ${st === 'review' ? `<button type="button" class="review-jump" data-jump-check="${it.id}">Aller corriger →</button>` : ''}
+                </div>
+              </div>
+            `;
+          });
+
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 5 • Auto-évaluation finale (5.1)</span>
+                <h1 class="card-title">Grille interactive « Feu Vert » (10 critères)</h1>
+              </div>
+              <span class="volume-badge">${okCount} / 10</span>
+            </div>
+            <div class="feuvert-banner ${bannerClass}" aria-live="polite">
+              <div>
+                <div style="font-weight:800; font-size:15px;">${bannerTitle}</div>
+                <div style="font-size:13.3px; opacity:0.94; margin-top:2px;">${bannerSub}</div>
+              </div>
+              <button type="button" class="btn ${isReady ? 'btn-white' : 'btn-secondary'} btn-sm" id="btn-print-from-51">🖨️ Imprimer plan &amp; checklist</button>
+            </div>
+            ${rows}
+          `;
+        } else {
+          const fIdx = state.activeFiche;
+          const fDef = FICHES_DEF[fIdx];
+          const fData = state.plan[fIdx] || {};
+          const lieuLine = (fData.structure || '[Nom de la structure]') + ' — ' + (fData.dateLieu || '[Date de la situation — Lieu précis]');
+          const blankText = buildBlankTemplateText(fIdx);
+
+          let fBtns = '';
+          for (let i = 0; i < 2; i++) {
+            fBtns += `<button type="button" class="fiche-btn ${i === fIdx ? 'active' : ''}" data-select-fiche="${i}">Fiche 0${i + 1} (${FICHES_DEF[i].shortCode})</button>`;
+          }
+
+          content = `
+            <div class="card-header">
+              <div>
+                <span class="step-kicker">Partie 5 • Trame Word &amp; Impression (5.2)</span>
+                <h1 class="card-title">Trame vierge guidée, Téléchargements &amp; Impression</h1>
+              </div>
+              <span class="volume-badge">Prête pour Word</span>
+            </div>
+            <div class="goal-box"><strong>Mode d'emploi :</strong> Télécharge la trame Word complète de Première ou copie le mémo texte d'une fiche ci-dessous. Supprime toujours les consignes grises avant l'impression finale.</div>
+
+            <div class="dl-bar" style="margin-top:0; margin-bottom:14px;">
+              <a href="trames/Trame_Premiere_PFMP_2_Fiches_Incendie.docx" download class="btn btn-primary btn-sm">📥 Télécharger la trame Word élève (.docx)</a>
+              <a href="trames/Guide_Premiere_PFMP_2_Fiches_Incendie.docx" download class="btn btn-secondary btn-sm">📄 Télécharger le guide complet (.docx)</a>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-print-from-52">🖨️ Imprimer mon plan &amp; ma checklist</button>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <div class="fiche-btns">${fBtns}</div>
+              <button type="button" class="btn btn-copy" data-copy="${esc(blankText)}" data-copy-label="Mémo texte de la Fiche ${fDef.num} copié !">📋 Copier le texte de cette fiche</button>
+            </div>
+
+            <div class="trame-preview">
+              <div class="trame-head">${esc(fDef.bannerTitle)}</div>
+              <div class="trame-subhead">
+                <strong>Activité professionnelle :</strong> ${esc(fDef.activite)}<br>
+                <strong>Compétences visées :</strong> ${esc(fDef.competence)}<br>
+                <strong>Lien référentiel BPMS :</strong> ${esc(fDef.pont)}<br>
+                <strong>PFMP / Date &amp; Lieu :</strong> ${esc(lieuLine)}
+              </div>
+              <div class="trame-sec-title">1. Présentation de la structure (Méthode en 3 blocs — 6 à 10 lignes)</div>
+              <div class="trame-sec-body">[Identité &amp; statut (ERP catégorie/type ou CIS/SDIS) • Missions principales (3-4 clés) • Moyens humains (SSIAP 3/2/1 ou SPP/SPV) + Moyens matériels/techniques.]</div>
+              <div class="trame-sec-title">2. Description du contexte (Méthode Q.Q.O.Q.C. — 5 à 7 lignes)</div>
+              <div class="trame-sec-body">[Quand ? Où ? Quoi ? Qui ? Conditions particulières et risques identifiés.]</div>
+              <div class="trame-sec-title">3. Ma place et mon rôle (Méthode S.P.R. — 5 à 8 lignes)</div>
+              <div class="trame-sec-body">[Statut de stagiaire de Première + limites réglementaires/sécurité • Positionnement exact • Rôle concret : exécuté sous contrôle, assisté et observé.]</div>
+              <div class="trame-sec-title">4. Déroulement de l'activité (4 paragraphes chronologiques)</div>
+              <div class="trame-sec-body">[§1 AVANT : prise de poste/alerte, consignes, matériel • §2 PENDANT (Action technique) : gestes techniques incendie et sécurité • §3 PENDANT (Communication &amp; Aléa) : traitement anomalie/imprévu, CR radio • §4 APRÈS : clôture, remise en veille/conformité, main courante/registre et RETEX.]</div>
+              <div class="trame-sec-title">5. Les résultats liés à l'activité et l'analyse des incidents engendrés (2 × 3 à 4 lignes)</div>
+              <div class="trame-sec-body">[Paragraphe 1 — Résultats chiffrés ou observables • Paragraphe 2 — Analyse d'un aléa/anomalie (fait, cause, risque incendie, mesure corrective).]</div>
+              <div class="trame-sec-title">6. Difficultés rencontrées et compétence acquise (2 × 3 à 4 lignes)</div>
+              <div class="trame-sec-body">[Paragraphe 1 — Difficulté professionnelle réelle + comment surmontée • Paragraphe 2 — Lien explicite avec les bases du SSIAP 1.]</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="view-container">
+            <section class="card">${content}</section>
+            ${renderStepFooter(stepId)}
+          </div>
+        `;
+      }
+
+      /* --------------------------------------------------------------------
+         K. FEUILLE D'IMPRESSION (@media print)
+         -------------------------------------------------------------------- */
+      function buildPrintSheet() {
+        const v = validatePlan();
+        let planRows = '';
+        FICHES_DEF.forEach(function (f, i) {
+          const row = state.plan[i] || {};
+          planRows += `
+            <tr>
+              <td><strong>FICHE ${f.num}</strong><br><small>${f.shortCode}</small></td>
+              <td>${esc(f.title)}</td>
+              <td>${row.structure ? esc(row.structure) : '—'}</td>
+              <td>${row.dateLieu ? esc(row.dateLieu) : '—'}</td>
+              <td>${row.situation ? esc(row.situation) : '—'}</td>
+            </tr>
+          `;
+        });
+
+        let checkRows = '';
+        CHECKLIST_ITEMS.forEach(function (it) {
+          const st = state.checklist[it.id];
+          const mark = st === 'ok' ? '☑ OUI' : (st === 'review' ? '⚠ À corriger' : '☐ À vérifier');
+          checkRows += `
+            <tr>
+              <td style="width:24px; text-align:center;">${it.id}</td>
+              <td><strong>${esc(it.cat)}</strong> : ${esc(it.text)}</td>
+              <td style="width:94px; white-space:nowrap;">${mark}</td>
+            </tr>
+          `;
+        });
+
+        document.getElementById('print-sheet').innerHTML = `
+          <div class="print-header">
+            <h1>Feuille de route &amp; Plan des 2 Fiches — Dominante « Sécurité Incendie » (Bases SSIAP 1)</h1>
+            <p>Lycée François ARAGO (Villeneuve-Saint-Georges) • Académie de Créteil • Première Bac Pro Métiers de la Sécurité (1re BPMS)</p>
+            <p style="margin-top:6px;">Nom &amp; Prénom de l'élève : ______________________________________ &nbsp;&nbsp; Année scolaire : 2026 – 2027</p>
+          </div>
+
+          <h2 class="print-section-title">1. Mon Plan des 2 Fiches ciblées (Statut : ${v.isValid ? 'PRÊT ✓' : 'À compléter'})</h2>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="width:74px;">Fiche</th>
+                <th>Mission SSIAP 1</th>
+                <th>Structure (PFMP)</th>
+                <th>Date &amp; Lieu</th>
+                <th>Situation vécue</th>
+              </tr>
+            </thead>
+            <tbody>${planRows}</tbody>
+          </table>
+
+          <h2 class="print-section-title">2. Grille d'auto-évaluation « Feu Vert » (10 critères)</h2>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Critère à vérifier avant rendu</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>${checkRows}</tbody>
+          </table>
+
+          <div class="print-footer">Lycée François Arago (Villeneuve-Saint-Georges) — Première BPMS • @B.DOL</div>
+        `;
+      }
+
+      /* --------------------------------------------------------------------
+         L. RENDU GLOBAL & ÉVÉNEMENTS DYNAMIQUES
+         -------------------------------------------------------------------- */
+      function render() {
+        const root = document.getElementById('app-root');
+        const st = state.currentStep;
+        let html = '';
+
+        if (st === '0') html = renderHome();
+        else if (st.indexOf('1.') === 0) html = renderPart1(st);
+        else if (st.indexOf('2.') === 0) html = renderPart2(st);
+        else if (st.indexOf('3.') === 0) html = renderPart3(st);
+        else if (st.indexOf('4.') === 0) html = renderPart4(st);
+        else if (st.indexOf('5.') === 0) html = renderPart5(st);
+        else html = renderHome();
+
+        root.innerHTML = html;
+        renderSidebarAndHeader();
+        bindDynamicEvents();
+      }
+
+      function bindDynamicEvents() {
+        const root = document.getElementById('app-root');
+
+        const resumeBtn = document.getElementById('btn-resume-work');
+        if (resumeBtn) resumeBtn.addEventListener('click', resumeWork);
+
+        root.querySelectorAll('[data-jump-step]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            goTo(btn.getAttribute('data-jump-step'));
+          });
+        });
+
+        root.querySelectorAll('[data-toggle-step]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const stepId = btn.getAttribute('data-toggle-step');
+            if (stepId.indexOf('3.') === 0) {
+              const fIdx = state.activeFiche;
+              if (!state.ficheRubrics[fIdx]) state.ficheRubrics[fIdx] = {};
+              const nextVal = !state.ficheRubrics[fIdx][stepId];
+              state.ficheRubrics[fIdx][stepId] = nextVal;
+              const anyDone = state.ficheRubrics.some(function (fr) { return Boolean(fr && fr[stepId]); });
+              state.completed[stepId] = anyDone;
+              saveState();
+              render();
+              if (nextVal) showToast('✓ Rubrique validée pour la Fiche 0' + (fIdx + 1) + ' !');
+            } else {
+              state.completed[stepId] = !state.completed[stepId];
+              saveState();
+              render();
+              if (state.completed[stepId]) showToast('✓ Étape enregistrée comme terminée !');
+            }
+          });
+        });
+
+        root.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            copyToClipboard(btn.getAttribute('data-copy'), btn.getAttribute('data-copy-label'));
+          });
+        });
+
+        root.querySelectorAll('[data-plan-idx]').forEach(function (field) {
+          field.addEventListener('input', function () {
+            const idx = parseInt(field.getAttribute('data-plan-idx'), 10);
+            const prop = field.getAttribute('data-plan-field');
+            state.plan[idx][prop] = field.value;
+            saveState();
+            const v = validatePlan();
+            const banner = root.querySelector('.validator-banner');
+            if (banner) {
+              banner.className = 'validator-banner ' + (v.isValid ? 'valid' : 'warn');
+              const chips = banner.querySelectorAll('.act-chip');
+              if (chips.length === 3) {
+                chips[0].className = 'act-chip ' + (v.f1Ok ? 'covered' : '');
+                chips[0].textContent = (v.f1Ok ? '✓ ' : '') + 'F01 · Moyens de secours (A2.3C6)';
+                chips[1].className = 'act-chip ' + (v.f2Ok ? 'covered' : '');
+                chips[1].textContent = (v.f2Ok ? '✓ ' : '') + 'F02 · Exploitation SSI (A2.2C1-C3)';
+                chips[2].className = 'act-chip ' + (v.datesOk ? 'covered' : '');
+                chips[2].textContent = (v.datesOk ? '✓ ' : '') + 'Dates & lieux';
+              }
+            }
+          });
+        });
+
+        root.querySelectorAll('[data-ac-idx]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            const idx = parseInt(cb.getAttribute('data-ac-idx'), 10);
+            state.autoCheck22[idx] = cb.checked;
+            saveState();
+          });
+        });
+
+        const copyAllBtn = document.getElementById('btn-copy-all-headers');
+        if (copyAllBtn) {
+          copyAllBtn.addEventListener('click', function () {
+            const lines = [];
+            FICHES_DEF.forEach(function (f, i) {
+              const row = state.plan[i] || {};
+              lines.push(f.bannerTitle);
+              lines.push('Activité professionnelle : ' + f.activite);
+              lines.push('Compétences visées : ' + f.competence);
+              lines.push('Lien référentiel BPMS : ' + f.pont);
+              lines.push('PFMP / Date & Lieu : ' + (row.structure || '[Structure]') + ' — ' + (row.dateLieu || '[Date & Lieu]'));
+              if (row.situation) lines.push('Situation : ' + row.situation);
+              lines.push('');
+            });
+            copyToClipboard(lines.join('\n').trim(), 'Tes 2 cartouches officiels ont été copiés !');
+          });
+        }
+
+        root.querySelectorAll('[data-select-fiche]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeFiche = parseInt(btn.getAttribute('data-select-fiche'), 10);
+            saveState();
+            render();
+          });
+        });
+
+        root.querySelectorAll('[data-para-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.paraTab = parseInt(btn.getAttribute('data-para-tab'), 10);
+            saveState();
+            render();
+          });
+        });
+
+        root.querySelectorAll('[data-model-sec]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-model-sec');
+            state.openModelSection = state.openModelSection === id ? '' : id;
+            saveState();
+            render();
+          });
+        });
+
+        root.querySelectorAll('[data-check-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = parseInt(btn.getAttribute('data-check-id'), 10);
+            const val = btn.getAttribute('data-check-val');
+            state.checklist[id] = state.checklist[id] === val ? null : val;
+            saveState();
+            render();
+          });
+        });
+
+        root.querySelectorAll('[data-jump-check]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = parseInt(btn.getAttribute('data-jump-check'), 10);
+            const item = CHECKLIST_ITEMS.find(function (x) { return x.id === id; });
+            if (item) goTo(item.target, { openRules: Boolean(item.openRules) });
+          });
+        });
+
+        ['btn-print-plan', 'btn-print-from-51', 'btn-print-from-52'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('click', function () {
+              buildPrintSheet();
+              window.print();
+            });
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         M. ÉVÉNEMENTS STATIQUES
+         -------------------------------------------------------------------- */
+      document.getElementById('btn-toggle-sidebar').addEventListener('click', toggleSidebar);
+      document.getElementById('sidebar-overlay').addEventListener('click', closeMobileSidebar);
+      document.getElementById('btn-brand-home').addEventListener('click', function () {
+        goTo('0');
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-open-reset').addEventListener('click', function () {
+        closeMobileSidebar();
+        resetModal.classList.add('open');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', function () {
+        resetModal.classList.remove('open');
+      });
+      resetModal.addEventListener('click', function (e) {
+        if (e.target === resetModal) resetModal.classList.remove('open');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', function () {
+        state = getDefaultState();
+        try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        resetModal.classList.remove('open');
+        render();
+        showToast('✓ Espace Première Sécurité Incendie réinitialisé.');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          resetModal.classList.remove('open');
+          closeMobileSidebar();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
